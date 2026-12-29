@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="With 50 labeled ionograms from Puer, synthetic pretraining reduced profile RMSE by 76.8% compared with direct training. Explore the measurements, method and code.">
+<meta name="description" content="With 50 labeled ionograms from Puer, synthetic pretraining reduced profile RMSE by 76.8% compared with direct training.">
 <meta name="author" content="Shuchang Zhang">
 <meta name="author" content="Ting Yan">
 <meta name="author" content="Xinmiao Zhang">
@@ -16,7 +16,7 @@
 <title>A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms</title>
 <link rel="canonical" href="https://li-shutong.github.io/LEI-Net/">
 <meta property="og:title" content="A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms">
-<meta property="og:description" content="With 50 labeled ionograms from Puer, synthetic pretraining reduced profile RMSE by 76.8% compared with direct training. Explore the measurements, method and code.">
+<meta property="og:description" content="With 50 labeled ionograms from Puer, synthetic pretraining reduced profile RMSE by 76.8% compared with direct training.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://li-shutong.github.io/LEI-Net/">
 <meta property="og:locale" content="en_US">
@@ -28,17 +28,16 @@
 <link rel="icon" type="image/svg+xml" href="docs/mark.svg">
 <link rel="alternate" hreflang="en" href="https://li-shutong.github.io/LEI-Net/">
 <link rel="alternate" hreflang="zh-Hans" href="https://li-shutong.github.io/LEI-Net/zh.html">
-<link rel="stylesheet" href="style.css">
-<script src="forward.js" defer></script><script src="site.js" defer></script>
+<link rel="preload" href="docs/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=290322276c">
+<script src="site.js?v=517c31e30a" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header>
-<div class="mast"><a href="#top" class="brand"><img alt="" src="docs/mark.svg" width="24" height="24">Ionogram inversion</a>
-<div class="jump"><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#reproduction">Reproduce</a></div><div class="lang"><b lang="en" aria-current="page">EN</b><a href="zh.html" id="switch" hreflang="zh-Hans" lang="zh-Hans">中文</a></div></div>
-<h1 lang="en">A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
-<div class="byline" role="group" aria-label="Authors" lang="en"><span class="author-group"><span class="paper-author">Shuchang Zhang</span> <span class="paper-author">Ting Yan</span> <span class="paper-author">Xinmiao Zhang</span> <span class="paper-author">Chunhua Jiang</span></span> <span class="author-group"><span class="paper-author">Tongxin Liu</span> <span class="paper-author">Rui Gao</span> <span class="paper-author">Guobin Yang</span> <span class="paper-author">Wei Xu</span> <span class="paper-author">Jing Liu</span></span></div>
-<nav aria-label="Research resources"><a href="https://github.com/li-shutong/LEI-Net"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 1.5 12 8 19m8-14 6.5 7-6.5 7"/></svg>Code</a><a href="https://doi.org/10.5281/zenodo.23238318"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8.5" ry="3.1"/><path d="M3.5 5v14a8.5 3.1 0 0 0 17 0V5M3.5 12a8.5 3.1 0 0 0 17 0"/></svg>Zenodo data</a><a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Weights</a><a href="#reproduction"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>Quick start</a></nav>
+<h1 lang="en">A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms</h1>
+<div class="byline" role="group" aria-label="Authors" lang="en"><span class="paper-author">Shuchang Zhang</span>, <span class="paper-author">Ting Yan</span>, <span class="paper-author">Xinmiao Zhang</span>, <span class="paper-author">Chunhua Jiang</span>, <span class="paper-author">Tongxin Liu</span>, <span class="paper-author">Rui Gao</span>, <span class="paper-author">Guobin Yang</span>, <span class="paper-author">Wei Xu</span>, <span class="paper-author">Jing Liu</span></div>
+<nav aria-label="Research resources"><a href="https://github.com/li-shutong/LEI-Net">GitHub</a> <a href="https://doi.org/10.5281/zenodo.23238318">Data</a> <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0">Weights</a> <a href="#reproduction">Reproduce</a> <a href="zh.html" id="switch" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
 </header>
 <main id="content">
 
@@ -47,7 +46,7 @@
  <div class="film-frame">
   <video id="movie" width="1280" height="720" playsinline muted controls preload="none" poster="film/station.webp" src="film/Ionogram-Profile-en.mp4" aria-label="A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms · Silent video · English captions"><a href="film/Ionogram-Profile-en.mp4">A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms [MP4]</a></video>
   <button id="start" type="button" hidden aria-label="Play · A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms">
-    <span class="play-disc"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></span><span class="play-title">Play video</span><time datetime="PT87S">1:27</time>
+    <span class="play-disc"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></span><time datetime="PT87S">1:27</time>
   </button>
  </div>
  <div class="transport" role="group" aria-label="Playback" hidden>
@@ -59,31 +58,24 @@
  </div>
  </div>
  <div class="contents">
-  <div class="contents-head"><h2>Film chapters</h2><a class="get" href="film/Ionogram-Profile-en.mp4" download aria-label="Download film MP4"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> MP4</a></div>
-  <div class="seek" role="group" aria-label="Play from a chapter"><button type="button" data-time="0" aria-current="true" ><time datetime="PT0S">0:00</time><span>Vertical sounding</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="14.58" ><time datetime="PT14.58S">0:14</time><span>Tracing by hand</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="25.39" ><time datetime="PT25.39S">0:25</time><span>Domain shift</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="35.16" ><time datetime="PT35.16S">0:35</time><span>Synthetic training pairs</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="57.69" ><time datetime="PT57.69S">0:57</time><span>Fine-tuning at Puer</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="71.82" ><time datetime="PT71.82S">1:11</time><span>Profile accuracy</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button></div>
-  <p class="quiet">Silent video · English captions · <a download href="film/Ionogram-Profile-en.srt" aria-label="Download captions SRT">SRT</a></p>
+  <details id="chapters" hidden>
+   <summary>Chapters<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div class="seek" role="group" aria-label="Play from a chapter"><button type="button" data-time="0" aria-current="true" ><time datetime="PT0S">0:00</time><span>Vertical sounding</span></button><button type="button" data-time="14.58" ><time datetime="PT14.58S">0:14</time><span>Manual scaling</span></button><button type="button" data-time="25.39" ><time datetime="PT25.39S">0:25</time><span>Domain shift</span></button><button type="button" data-time="35.16" ><time datetime="PT35.16S">0:35</time><span>Synthetic pretraining</span></button><button type="button" data-time="57.69" ><time datetime="PT57.69S">0:57</time><span>Fine-tuning at Puer</span></button><button type="button" data-time="71.82" ><time datetime="PT71.82S">1:11</time><span>Profile accuracy</span></button></div>
+  </details>
+  <span class="download"><a href="film/Ionogram-Profile-en.mp4" download aria-label="Download video MP4"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> MP4</a>
+  <a download href="film/Ionogram-Profile-en.srt" aria-label="Download captions SRT">Subtitles</a></span>
  </div>
 </section>
-<section class="strip" aria-labelledby="ablation-title">
- <div class="strip-brief"><h2 id="ablation-title">50 labeled ionograms</h2><span>Puer · fNe profile RMSE</span></div>
- <div class="score"><span>Direct training</span><b>7.1725 <small>MHz</small></b></div>
- <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></div>
- <div class="score improved"><span>After fine-tuning</span><b>1.6611 <small>MHz</small></b></div>
- <a class="change" href="#results"><b>76.8%</b><span>lower RMSE <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></span></a>
-</section>
-<section id="method">
-<h2>Learning from synthetic ionograms</h2>
-<p>An ionosonde measures how long radio echoes take to return at each frequency. Tracing faint echoes by hand takes time. Automated methods can misread them at a new station where interference and echo patterns differ.</p>
-<div class="workflow">
- <figure><a class="detail" href="docs/fig_pipeline.jpg"><img loading="lazy" src="docs/fig_pipeline.jpg" alt="Profile inversion, from simulation to fine-tuning"></a>
- <figcaption><a class="detail" href="docs/fig_pipeline.jpg"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg> Full workflow</a> · <a class="detail" href="docs/fig_supervision_vs_proposed.jpg">Compare supervised training</a></figcaption></figure>
- <ol><li><b>Simulate profiles</b><p>Ray tracing converts an IRI-2020 electron density profile into a theoretical ionogram. The original profile supplies the label.</p></li><li><b>Learn from real echoes</b><p>CycleGAN learns the appearance of unlabeled observations. The translated image keeps its simulated profile as the training label.</p></li><li><b>Adapt to a new station</b><p>Pretrain the inversion network on these synthetic pairs. Fine-tune it on a small set of ionograms interpreted by experts at the target station.</p></li></ol>
-</div>
-</section>
-<section id="forward" aria-labelledby="forward-label" hidden>
- <h2 id="forward-label">How a profile produces an ionogram</h2>
- <p>Change the station, time or frequency. The two teal dots show where the wave turns and the virtual height inferred from its travel time.</p>
- <figure>
+<section id="method" aria-labelledby="method-label">
+ <h2 class="visually-hidden" id="method-label">Method</h2>
+ <p>We synthesize ionograms from IRI-2020 profiles using ray tracing and CycleGAN. We pretrain on these pairs, then fine-tune on a few manually scaled ionograms from the target station.</p>
+ <div class="workflow">
+  <a class="detail" href="docs/fig_pipeline.jpg" aria-label="From simulated profiles to ionogram inversion">Workflow</a>
+  <a class="detail" href="docs/fig_supervision_vs_proposed.jpg">Supervised baseline</a>
+  <details id="forward" data-source="forward.js" hidden>
+ <summary>Simulator</summary>
+ <span id="loading" role="status" hidden>Loading profiles…</span>
+ <figure hidden>
   <div class="lab">
    <div class="lab-top">
     <div class="site-picker" role="group" aria-label="Station"><button type="button" data-site="puer" aria-pressed="true">Puer</button><button type="button" data-site="daofu" aria-pressed="false">Daofu</button><button type="button" data-site="zhangye" aria-pressed="false">Zhangye</button></div>
@@ -106,189 +98,128 @@
    </div>
    <div id="return-info" class="return-info"></div>
   </div>
-  <figcaption>Illustration using IRI-2020 profiles at half-hour intervals and a cold plasma model that neglects the magnetic field. Gold marks the density peak. Waves above the critical frequency pass through.</figcaption>
+  <figcaption>IRI-2020 profiles at 30-minute intervals. The cold plasma model neglects the magnetic field.</figcaption>
  </figure>
+</details>
+ </div>
 </section>
-<section id="examples" aria-labelledby="examples-heading">
-  <h2 id="examples-heading" >Synthetic examples and monthly profiles</h2>
-  <p class="explain">The synthetic examples illustrate the image translation step. Independently, each month shows a profile retrieved from a real observation at Puer in 2024.</p><div class="compare">
-    <figure class="synthetic">
-      <h3><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5zm0 4 10 5 10-5M2 16l10 5 10-5"/></svg>Synthetic training data</h3>
-      <div class="pairs">
-          <a class="pair detail" href="docs/fig_translation.png" aria-label="View the full CycleGAN comparison · 1">
-            <img src="docs/panels/theory-1.jpg" width="585" height="585" alt="Theoretical ionogram 1">
-            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
-            <img src="docs/panels/synthetic-1.jpg" width="585" height="585" alt="Synthetic ionogram 1">
-          </a>
-          <a class="pair detail" href="docs/fig_translation.png" aria-label="View the full CycleGAN comparison · 2">
-            <img src="docs/panels/theory-2.jpg" width="585" height="585" alt="Theoretical ionogram 2">
-            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
-            <img src="docs/panels/synthetic-2.jpg" width="585" height="585" alt="Synthetic ionogram 2">
-          </a>
-          <a class="pair detail" href="docs/fig_translation.png" aria-label="View the full CycleGAN comparison · 3">
-            <img src="docs/panels/theory-3.jpg" width="585" height="585" alt="Theoretical ionogram 3">
-            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
-            <img src="docs/panels/synthetic-3.jpg" width="585" height="585" alt="Synthetic ionogram 3">
-          </a>
-      </div>
-      <figcaption>Top · Ray tracing　/　Bottom · CycleGAN, epoch 90</figcaption>
-    </figure>
-    <figure class="profile">
-      <h3><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v19h18M6 18c9-1 14-3 14-7s-6-6-13-7"/></svg>Retrieved electron density</h3>
-      <a class="plot detail" href="docs/panels/profile-3.png">
-        <img id="curve" src="docs/panels/profile-3.png" alt="Puer · 1 Mar 10:30:00 · Electron density profile">
-      </a>
-      <figcaption><button hidden id="left" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button><span id="date" aria-live="polite">Puer · 1 Mar 10:30:00</span><button hidden id="right" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></figcaption>
-    </figure>
-  </div>
-  <div hidden class="months" role="group" aria-label="Puer, 2024, Beijing time">
-    <button type="button" data-month="1" data-date="Puer · 1 Jan 14:30:01" aria-pressed="false">Jan</button>
-    <button type="button" data-month="2" data-date="Puer · 1 Feb 17:00:00" aria-pressed="false">Feb</button>
-    <button type="button" data-month="3" data-date="Puer · 1 Mar 10:30:00" aria-pressed="true">Mar</button>
-    <button type="button" data-month="4" data-date="Puer · 2 Apr 16:00:00" aria-pressed="false">Apr</button>
-    <button type="button" data-month="5" data-date="Puer · 15 May 18:30:00" aria-pressed="false">May</button>
-    <button type="button" data-month="6" data-date="Puer · 28 Jun 18:30:00" aria-pressed="false">Jun</button>
-    <button type="button" data-month="7" data-date="Puer · 2 Jul 18:00:01" aria-pressed="false">Jul</button>
-    <button type="button" data-month="8" data-date="Puer · 4 Aug 16:00:00" aria-pressed="false">Aug</button>
-    <button type="button" data-month="9" data-date="Puer · 4 Sep 17:00:00" aria-pressed="false">Sep</button>
-    <button type="button" data-month="10" data-date="Puer · 8 Oct 08:30:17" aria-pressed="false">Oct</button>
-    <button type="button" data-month="11" data-date="Puer · 1 Nov 11:30:01" aria-pressed="false">Nov</button>
-    <button type="button" data-month="12" data-date="Puer · 4 Dec 11:00:00" aria-pressed="false">Dec</button>
-  </div>
-  <div class="gallery-links">
-    <span>Puer, 2024 · UTC+8</span>
-    <span class="legend"><i class="after"></i>After tuning<i class="before"></i>Before tuning<i class="gt"></i>Reference</span>
-    <a class="detail" href="docs/fig_edp_cases.jpg">All 12 profiles</a>
-  </div>
-<details><summary>Compare the CycleGAN training epochs</summary>
- <a class="detail" href="docs/fig_translation.png"><img loading="lazy" src="docs/fig_translation.png" alt="CycleGAN examples at epochs 10, 60, 90 and 140"></a>
- <p class="note">The examples above show epoch 90. The inversion experiments used epoch 70, selected for its performance on real ionograms.</p></details></section>
-<section id="results">
-<h2>How many labeled ionograms are needed?</h2>
-
-<p>With 500 labeled ionograms at Puer, the pretrained model achieved a profile RMSE of 1.2228 MHz after fine-tuning. Direct training yielded 3.2039 MHz on the same split. Pretraining led to a <strong>61.8% lower RMSE</strong>.</p>
-
-<div class="tablewrap"><table class="results">
-  <caption class="visually-hidden">Plasma frequency profiles at Puer with different numbers of labeled ionograms</caption>
-  <thead><tr><th scope="col">Labeled images</th><th scope="col">Direct <span>RMSE (MHz)</span></th><th scope="col">Pretrained <span>RMSE (MHz)</span></th><th scope="col">Pretrained <span>R²</span></th></tr></thead>
-  <tbody>
-    <tr><th scope="row">0</th><td>—</td><td class="rmse"><i aria-hidden="true" style="--value:20.386%"></i>2.0386</td><td>0.8066</td></tr>
-    <tr class="target-row"><th scope="row">50</th><td class="rmse"><i aria-hidden="true" style="--value:71.725%"></i>7.1725</td><td class="rmse"><i aria-hidden="true" style="--value:16.611%"></i>1.6611</td><td>0.8754</td></tr>
-    <tr><th scope="row">100</th><td class="rmse"><i aria-hidden="true" style="--value:98.063%"></i>9.8063</td><td class="rmse"><i aria-hidden="true" style="--value:16.079%"></i>1.6079</td><td>0.8846</td></tr>
-    <tr><th scope="row">300</th><td class="rmse"><i aria-hidden="true" style="--value:60.267%"></i>6.0267</td><td class="rmse"><i aria-hidden="true" style="--value:12.594%"></i>1.2594</td><td>0.9232</td></tr>
-    <tr><th scope="row">500</th><td class="rmse"><i aria-hidden="true" style="--value:32.039%"></i>3.2039</td><td class="rmse"><i aria-hidden="true" style="--value:12.228%"></i>1.2228</td><td>0.9291</td></tr>
-  </tbody>
-</table></div>
-
-<p class="note">Profile errors are measured in plasma frequency (fNe). At zero labels, the model uses synthetic training data alone.</p>
-
-<h3>Evaluation at three stations</h3>
-
-<p>A separate experiment used 2024 observations from three stations. At each station, the model was fine-tuned for 20 epochs on 500 labeled ionograms.</p>
-
-<div class="tablewrap"><table class="stations">
-  <caption class="visually-hidden">F2-layer parameters and profile accuracy by station</caption>
-  <thead><tr><th scope="col">Station</th><th scope="col">foF2 <span>RMSE (MHz)</span></th><th scope="col">hmF2 <span>RMSE (km)</span></th><th scope="col">fNe <span>R²</span></th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Puer</th><td>0.3822</td><td>13.5646</td><td>0.9364</td></tr>
-    <tr><th scope="row">Daofu</th><td>0.4394</td><td>13.4690</td><td>0.9278</td></tr>
-    <tr><th scope="row">Zhangye</th><td>0.4291</td><td>13.2951</td><td>0.9492</td></tr>
-  </tbody>
-</table></div>
-
-<p class="note">foF2 is the F2-layer critical frequency. hmF2 is the height of the F2-layer density peak. <a class="detail" href="docs/fig_stations.jpg">Station map</a></p>
-
+<section id="examples" aria-label="Synthetic ionograms and observed profiles">
+ <div class="compare">
+  <figure class="synthetic">
+    <div class="pairs"><a class="pair detail" href="docs/fig_translation.png" aria-label="CycleGAN training epochs · 1">
+        <img src="docs/panels/theory-1.jpg" width="585" height="585" loading="lazy" alt="Ray tracing 1">
+        <img src="docs/panels/synthetic-1.jpg" width="585" height="585" loading="lazy" alt="Synthetic ionogram 1">
+      </a><a class="pair detail" href="docs/fig_translation.png" aria-label="CycleGAN training epochs · 2">
+        <img src="docs/panels/theory-2.jpg" width="585" height="585" loading="lazy" alt="Ray tracing 2">
+        <img src="docs/panels/synthetic-2.jpg" width="585" height="585" loading="lazy" alt="Synthetic ionogram 2">
+      </a><a class="pair detail" href="docs/fig_translation.png" aria-label="CycleGAN training epochs · 3">
+        <img src="docs/panels/theory-3.jpg" width="585" height="585" loading="lazy" alt="Ray tracing 3">
+        <img src="docs/panels/synthetic-3.jpg" width="585" height="585" loading="lazy" alt="Synthetic ionogram 3">
+      </a></div>
+    <figcaption>Ray tracing (top), CycleGAN (bottom).
+     <a class="detail" href="docs/fig_translation.png" aria-label="CycleGAN at epochs 10, 60, 90 and 140. The examples show epoch 90. Training used epoch 70.">Compare epochs</a>
+    </figcaption>
+  </figure>
+  <figure class="profile">
+    <a class="plot detail" href="docs/panels/profile-3.png">
+      <img id="curve" src="docs/panels/profile-3.png" loading="lazy" alt="Puer · 1 Mar 10:30:00 · Electron density profile">
+    </a>
+    <figcaption class="profile-caption">
+     <button hidden id="left" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+     <details class="month-picker">
+      <summary><span id="date" aria-live="polite">Puer · 1 Mar 10:30:00</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="months" hidden role="group" aria-label="Puer, 2024, UTC+8"><button type="button" data-month="1" data-date="Puer · 1 Jan 14:30:01" aria-pressed="false">Jan</button><button type="button" data-month="2" data-date="Puer · 1 Feb 17:00:00" aria-pressed="false">Feb</button><button type="button" data-month="3" data-date="Puer · 1 Mar 10:30:00" aria-pressed="true">Mar</button><button type="button" data-month="4" data-date="Puer · 2 Apr 16:00:00" aria-pressed="false">Apr</button><button type="button" data-month="5" data-date="Puer · 15 May 18:30:00" aria-pressed="false">May</button><button type="button" data-month="6" data-date="Puer · 28 Jun 18:30:00" aria-pressed="false">Jun</button><button type="button" data-month="7" data-date="Puer · 2 Jul 18:00:01" aria-pressed="false">Jul</button><button type="button" data-month="8" data-date="Puer · 4 Aug 16:00:00" aria-pressed="false">Aug</button><button type="button" data-month="9" data-date="Puer · 4 Sep 17:00:00" aria-pressed="false">Sep</button><button type="button" data-month="10" data-date="Puer · 8 Oct 08:30:17" aria-pressed="false">Oct</button><button type="button" data-month="11" data-date="Puer · 1 Nov 11:30:01" aria-pressed="false">Nov</button><button type="button" data-month="12" data-date="Puer · 4 Dec 11:00:00" aria-pressed="false">Dec</button></div>
+     </details>
+     <button hidden id="right" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </figcaption>
+  </figure>
+ </div>
+ <div class="gallery-links">
+   <span>Profiles from observations, 2024 (UTC+8)</span>
+   <span class="legend"><span class="after">Fine-tuned</span><span class="before">Pretrained</span><span class="gt">Reference</span></span>
+   <a class="detail" href="docs/fig_edp_cases.jpg">All 12 profiles</a>
+ </div>
 </section>
-
-<section id="reproduction">
-<h2>Reproduction</h2>
-
-<h3>Reproduce the 12 electron density profiles</h3>
-
-<ol>
-  <li>Download <code>model.py</code>, <code>detect.py</code> and <code>Imgs.zip</code> from <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a>. Extract the archive, keeping its directory structure. It contains one Puer ionogram and its reference profile for each month of 2024.</li>
-  <li>Download <code>model_before_adap.pth</code> and <code>model_after_adap.pth</code> from <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0">GitHub Release v1.0.0</a> (about 1 GB each).</li>
-  <li>Check the image and checkpoint paths in <code>detect.py</code>, then run the following command from its directory.</li>
-</ol>
-
-<div class="snippet">
-  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>python detect.py</code></pre>
+<section id="results" aria-labelledby="results-heading">
+ <h2 id="results-heading">Results</h2>
+ <p>At Puer, pretraining reduced profile RMSE by <strong>76.8%</strong> with 50 labeled ionograms and by 61.8% with 500, compared with training from scratch.</p>
+ <table class="results">
+  <caption class="visually-hidden">Plasma frequency profiles at Puer</caption>
+  <thead><tr><th rowspan="2" scope="col">Labels</th>
+              <th scope="col">Direct</th>
+              <th scope="colgroup" colspan="2">With pretraining</th></tr>
+              <tr><th scope="col">RMSE (MHz)</th><th scope="col">RMSE (MHz)</th><th scope="col">R²</th></tr></thead>
+  <tbody><tr><th scope="row">0</th><td>—</td><td class="rmse">2.0386</td><td>0.8066</td></tr><tr class="target-row"><th scope="row">50</th><td class="rmse">7.1725</td><td class="rmse">1.6611</td><td>0.8754</td></tr><tr><th scope="row">100</th><td class="rmse">9.8063</td><td class="rmse">1.6079</td><td>0.8846</td></tr><tr><th scope="row">300</th><td class="rmse">6.0267</td><td class="rmse">1.2594</td><td>0.9232</td></tr><tr><th scope="row">500</th><td class="rmse">3.2039</td><td class="rmse">1.2228</td><td>0.9291</td></tr></tbody>
+ </table>
+ <p class="note">RMSE is computed in plasma frequency (fNe). The first row uses only synthetic data.</p>
+ <details id="stations">
+  <summary>Three-station evaluation</summary>
+  <p>In a separate experiment, we fine-tuned for 20 epochs on 500 labeled ionograms per station from 2024.</p>
+  <table class="stations">
+  <caption class="visually-hidden">F2 peak parameters and profile accuracy by station</caption>
+  <thead><tr><th scope="col">Station</th><th scope="col">foF2<span>RMSE (MHz)</span></th><th scope="col">hmF2<span>RMSE (km)</span></th><th scope="col">fNe<span>R²</span></th></tr></thead>
+  <tbody><tr><th scope="row">Puer</th><td>0.3822</td><td>13.5646</td><td>0.9364</td></tr><tr><th scope="row">Daofu</th><td>0.4394</td><td>13.4690</td><td>0.9278</td></tr><tr><th scope="row">Zhangye</th><td>0.4291</td><td>13.2951</td><td>0.9492</td></tr></tbody>
+ </table>
+  <p class="note">foF2 is the F2 critical frequency and hmF2 is the F2 peak height. <a class="detail" href="docs/fig_stations.jpg">Station map</a></p>
+ </details>
+</section>
+<details id="reproduction">
+ <summary>Reproduce the profiles</summary>
+ <ol>
+  <li>Download <code>model.py</code>, <code>detect.py</code> and <code>Imgs.zip</code> from <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a>. Extract the 12 monthly examples without changing the folder structure.</li>
+  <li>Get <code>model_before_adap.pth</code> and <code>model_after_adap.pth</code> from the <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0">GitHub Release</a> (about 1 GB each).</li>
+  <li>Set the data and weight paths in <code>detect.py</code> and run it from its directory.</li>
+ </ol>
+ <div class="snippet">
+ <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
+ <pre tabindex="0"><code>python detect.py</code></pre>
 </div>
-
-<p class="note">These 12 examples illustrate the monthly comparisons. The full training and evaluation sets are separate.</p>
-
-<h3>Repository code</h3>
-
-<p><a href="https://github.com/li-shutong/LEI-Net/tree/main/gan"><code>gan/</code></a> trains the CycleGAN image translator. <a href="https://github.com/li-shutong/LEI-Net/tree/main/fne"><code>fne/</code></a> trains and evaluates the foF2 regressor. Use <code>detect.py</code> from Zenodo for full profiles and <code>fne/test.py</code> for foF2.</p>
-
-<details>
-<summary>Set up the environment and train on your own data</summary>
-
-<p><strong>Environment.</strong> Clone the <a href="https://github.com/li-shutong/LEI-Net">source repository</a> and open a Bash shell in its root directory. Choose <a href="https://pytorch.org/get-started/locally/">PyTorch</a> and torchvision builds compatible with your hardware.</p>
-
-<div class="snippet">
-  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>python3 -m venv .venv
+ <p class="note">The examples reproduce the monthly profiles. Training and evaluation require separate data.</p>
+ <details id="training">
+  <summary>Training on your own data</summary>
+  <p>Clone the <a href="https://github.com/li-shutong/LEI-Net">repository</a> and open Bash in its root. Use compatible versions of <a href="https://pytorch.org/get-started/locally/">PyTorch</a> and torchvision.</p>
+  <div class="snippet">
+ <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
+ <pre tabindex="0"><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r gan/requirements.txt -r fne/requirements.txt</code></pre>
 </div>
-
-<p><strong>Generate synthetic ionograms.</strong> Place theoretical JPG files in <code>gan/data/trainA/</code> and unlabeled real observations in <code>gan/data/trainB/</code>. Keep the corresponding synthetic labels in a separate directory. <a href="https://github.com/li-shutong/LEI-Net/blob/main/gan/README.md">CycleGAN instructions</a></p>
-
-<div class="snippet">
-  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>cd gan
+  <p><a href="https://github.com/li-shutong/LEI-Net/tree/main/gan">CycleGAN</a> translates theoretical ionograms into synthetic training images. Put theoretical JPG files in <code>gan/data/trainA/</code> and unlabeled observations in <code>gan/data/trainB/</code>. Keep the labels in a separate folder.</p>
+  <div class="snippet">
+ <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
+ <pre tabindex="0"><code>cd gan
 python train.py --no-monitor --epochs 70
 python inference.py --direction ab --epoch 70 \
   --input data/trainA --output results/fake_B_epoch_070</code></pre>
 </div>
-
-<p><strong>Pretrain the foF2 model.</strong> Replace <code>/path/to/synthetic_json</code> with your label directory. Each <code>.jpg</code> needs a matching <code>.json</code> with a numeric <code>主要电离层参数.foF2</code> field. Use a fresh working copy, as the splitter removes <code>fake_</code> filename prefixes in place.</p>
-
-<div class="snippet">
-  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>cd ../fne
+  <p><a href="https://github.com/li-shutong/LEI-Net/tree/main/fne">foF2</a> training uses a matching <code>.json</code> file for each <code>.jpg</code>, with a numeric <code>主要电离层参数.foF2</code> field. Set the JSON directory below. Work on a copy because the split script removes the <code>fake_</code> filename prefix in place.</p>
+  <div class="snippet">
+ <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
+ <pre tabindex="0"><code>cd ../fne
 python split_dataset.py --source_dir ../gan/results/fake_B_epoch_070 \
   --json_dir /path/to/synthetic_json \
   --train_ratio 0.7 --val_ratio 0.2 --test_ratio 0.1 --seed 42
 python train_model_attn.py --train_dir train --val_dir val
 cp best_ionosphere_model.pth pretrained_fof2.pth</code></pre>
 </div>
-
-<p><strong>Fine-tune and evaluate.</strong> Prepare disjoint labeled image and JSON pairs in <code>real_train</code>, <code>real_val</code> and <code>real_test</code> under <code>fne/</code>. Fine-tuning writes a new <code>best_ionosphere_model.pth</code>. Test reports appear in <code>test_results/</code>.</p>
-
-<div class="snippet">
-  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>python adap.py --train_dir real_train --val_dir real_val \
+  <p>Put disjoint sets of measured images and labels in <code>real_train</code>, <code>real_val</code> and <code>real_test</code> under <code>fne/</code>. Fine-tuning replaces <code>best_ionosphere_model.pth</code>. Test reports go to <code>test_results/</code>.</p>
+  <div class="snippet">
+ <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
+ <pre tabindex="0"><code>python adap.py --train_dir real_train --val_dir real_val \
   --weight_path pretrained_fof2.pth --epochs 20
 python test.py --test_dir real_test --model_path best_ionosphere_model.pth</code></pre>
 </div>
-
+  <p class="note">This test evaluates foF2. Use <code>detect.py</code> from Zenodo for the full profile.</p>
+ </details>
 </details>
-
-</section>
-
-<section id="citation">
-<h2>Citation</h2>
-
-<p>For the code and example data, cite the Zenodo record <a href="https://doi.org/10.5281/zenodo.23238318">10.5281/zenodo.23238318</a>.</p>
-
-<p><a href="docs/zenodo.bib" download>Download the Zenodo citation (.bib)</a></p>
-
-</section>
 </main>
-<footer>
-  <a href="https://github.com/li-shutong/LEI-Net">GitHub</a>
-  <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a>
-  <a href="#top">Back to top ↑</a>
+<footer id="citation">
+ <span>Zenodo &nbsp;<a href="https://doi.org/10.5281/zenodo.23238318" aria-label="Code and data · DOI 10.5281/zenodo.23238318">10.5281/zenodo.23238318</a></span>
+ <a href="docs/zenodo.bib" download aria-label="Download Zenodo BibTeX">BibTeX</a>
 </footer>
 <dialog aria-labelledby="image-title">
-  <form method="dialog">
-    <strong id="image-title"></strong>
-    <button type="submit" aria-label="Close">×</button>
-  </form>
-  <a id="original" target="_blank" rel="noopener" title="Open the original"><img alt=""></a>
+ <form method="dialog"><strong id="image-title"></strong><button type="submit" aria-label="Close">×</button></form>
+ <a id="original" target="_blank" rel="noopener" title="Open original"><img alt=""></a>
 </dialog>
 </body>
 </html>
