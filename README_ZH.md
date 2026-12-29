@@ -1,8 +1,8 @@
 <div align="center">
 
-<h1>A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
+<h1>A Label-Efficient Model for&nbsp;Automatically Extracting Electron Density Profile from&nbsp;Ionograms</h1>
 
-<p>Shuchang&nbsp;Zhang,&nbsp;Ting&nbsp;Yan,&nbsp;Xinmiao&nbsp;Zhang, Chunhua&nbsp;Jiang,&nbsp;Tongxin&nbsp;Liu,&nbsp;Rui&nbsp;Gao, Guobin&nbsp;Yang,&nbsp;Wei&nbsp;Xu,&nbsp;Jing&nbsp;Liu</p>
+<p>Shuchang&nbsp;Zhang,&nbsp;Ting&nbsp;Yan, Xinmiao&nbsp;Zhang,&nbsp;Chunhua&nbsp;Jiang,<br> Tongxin&nbsp;Liu,&nbsp;Rui&nbsp;Gao, Guobin&nbsp;Yang,&nbsp;Wei&nbsp;Xu,&nbsp;Jing&nbsp;Liu</p>
 
 <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
@@ -17,7 +17,7 @@
 
 <a href="https://li-shutong.github.io/LEI-Net/zh.html?play=1#film"><img src="docs/film-zh.webp" width="100%" alt="播放 87 秒的中文字幕短片"></a>
 
-<p>同样使用普洱站的 50 张标注图，合成预训练使剖面 RMSE 降低了 <strong>76.8%</strong>。<br>直接训练 <strong>7.1725&nbsp;MHz</strong> &nbsp;→&nbsp; 预训练后微调 <strong>1.6611&nbsp;MHz</strong></p>
+<p>同样使用普洱站的 50 张标注图，合成预训练使剖面 RMSE 降低了 <strong>76.8%</strong>。<br>直接训练&nbsp;<strong>7.1725&nbsp;MHz</strong> →&nbsp;预训练后微调&nbsp;<strong>1.6611&nbsp;MHz</strong></p>
 
 </div>
 
@@ -146,4 +146,4 @@ python test.py --test_dir real_test --model_path best_ionosphere_model.pth
 
 使用代码和示例数据时，请引用 Zenodo 记录 [10.5281/zenodo.23238318](https://doi.org/10.5281/zenodo.23238318)。
 
-[下载 Zenodo 引用文件（.bib）](docs/zenodo.bib)
+[查看 BibTeX](docs/zenodo.bib) · [下载 Zenodo 引用文件（.bib）](https://li-shutong.github.io/LEI-Net/docs/zenodo.bib)

@@ -1,8 +1,8 @@
 <div align="center">
 
-<h1>A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
+<h1>A Label-Efficient Model for&nbsp;Automatically Extracting Electron Density Profile from&nbsp;Ionograms</h1>
 
-<p>Shuchang&nbsp;Zhang,&nbsp;Ting&nbsp;Yan,&nbsp;Xinmiao&nbsp;Zhang, Chunhua&nbsp;Jiang,&nbsp;Tongxin&nbsp;Liu,&nbsp;Rui&nbsp;Gao, Guobin&nbsp;Yang,&nbsp;Wei&nbsp;Xu,&nbsp;Jing&nbsp;Liu</p>
+<p>Shuchang&nbsp;Zhang,&nbsp;Ting&nbsp;Yan, Xinmiao&nbsp;Zhang,&nbsp;Chunhua&nbsp;Jiang,<br> Tongxin&nbsp;Liu,&nbsp;Rui&nbsp;Gao, Guobin&nbsp;Yang,&nbsp;Wei&nbsp;Xu,&nbsp;Jing&nbsp;Liu</p>
 
 <p><strong>English</strong> · <a href="README_ZH.md">简体中文</a></p>
 
@@ -17,7 +17,7 @@
 
 <a href="https://li-shutong.github.io/LEI-Net/?play=1#film"><img src="docs/film-en.webp" width="100%" alt="Play the 87-second video with English captions"></a>
 
-<p>With 50 labeled ionograms from Puer, pretraining on synthetic data reduced profile RMSE by <strong>76.8%</strong>.<br>Direct training <strong>7.1725&nbsp;MHz</strong> &nbsp;→&nbsp; With pretraining <strong>1.6611&nbsp;MHz</strong></p>
+<p>With 50 labeled ionograms at Puer, synthetic pretraining reduced profile RMSE by <strong>76.8%</strong>.<br>Direct&nbsp;training&nbsp;<strong>7.1725&nbsp;MHz</strong> →&nbsp;Fine&#8209;tuned&nbsp;<strong>1.6611&nbsp;MHz</strong></p>
 
 </div>
 
@@ -146,4 +146,4 @@ python test.py --test_dir real_test --model_path best_ionosphere_model.pth
 
 For the code and example data, cite the Zenodo record [10.5281/zenodo.23238318](https://doi.org/10.5281/zenodo.23238318).
 
-[Download the Zenodo citation (.bib)](docs/zenodo.bib)
+[View BibTeX](docs/zenodo.bib) · [Download the Zenodo citation (.bib)](https://li-shutong.github.io/LEI-Net/docs/zenodo.bib)
