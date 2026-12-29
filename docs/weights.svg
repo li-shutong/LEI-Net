@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="40" viewBox="0 0 119 40">
+  <rect x=".5" y=".5" width="118" height="39" rx="19.5" stroke="#b9c8d9" fill="#ffffff"/>
+  <g color="#193d63" transform="translate(15 10) scale(.83)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></g>
+  <text x="43" y="25.2" fill="#193d63" font-family="Arial,sans-serif" font-weight="600" font-size="15">Weights</text>
+</svg>
