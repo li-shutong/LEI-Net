@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="156" height="40" viewBox="0 0 156 40">
-  <rect x=".5" y=".5" width="155" height="39" rx="19.5" stroke="#173f66" fill="#173f66"/>
-  <g color="#ffffff" transform="translate(15 10) scale(.83)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12h20"/></g>
-  <text x="43" y="25.2" fill="#ffffff" font-family="Arial,sans-serif" font-weight="600" font-size="15">Project page</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="40" viewBox="0 0 148 40">
+  <rect x=".6" y=".6" width="146.8" height="38.8" rx="19.4" stroke="#11364c" stroke-width="1.2" fill="#11364c"/>
+  <g color="#fff" transform="translate(14 10) scale(.83)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12h20"/></g>
+  <text x="87.5" y="25.3" text-anchor="middle" fill="#fff" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" font-size="15">Project page</text>
 </svg>

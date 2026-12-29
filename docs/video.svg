@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="40" viewBox="0 0 90 40">
+  <rect x=".6" y=".6" width="88.8" height="38.8" rx="19.4" stroke="#b8cbd1" stroke-width="1.2" fill="#fff"/>
+  <g color="#183f64" transform="translate(14 10) scale(.83)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></g>
+  <text x="58.5" y="25.3" text-anchor="middle" fill="#183f64" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" font-size="15">MP4</text>
+</svg>

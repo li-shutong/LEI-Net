@@ -1,34 +1,43 @@
 <div align="center">
 
-<h1>LEI-Net: A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
+<h1>A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
 
-用合成电离图预训练，再用少量标注观测微调，反演电子密度剖面。
+<p>Shuchang&nbsp;Zhang,&nbsp;Ting&nbsp;Yan,&nbsp;Xinmiao&nbsp;Zhang, Chunhua&nbsp;Jiang,&nbsp;Tongxin&nbsp;Liu,&nbsp;Rui&nbsp;Gao, Guobin&nbsp;Yang,&nbsp;Wei&nbsp;Xu,&nbsp;Jing&nbsp;Liu</p>
 
 <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 <p>
-  <a href="https://li-shutong.github.io/LEI-Net/zh.html"><img src="docs/project.svg" height="34" alt="项目主页"></a>
-  <a href="https://doi.org/10.5281/zenodo.23238318"><img src="docs/zenodo.svg" height="34" alt="Zenodo"></a>
-  <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><img src="docs/weights.svg" height="34" alt="模型权重"></a>
-  <a href="#仓库代码"><img src="docs/code.svg" height="34" alt="源代码"></a>
-  <a href="#复现指南"><img src="docs/guide.svg" height="34" alt="复现指南"></a>
+  <a href="https://li-shutong.github.io/LEI-Net/zh.html"><img src="docs/project-zh.svg" height="33" alt="项目主页"></a>
+  <a href="https://li-shutong.github.io/LEI-Net/film/Ionogram-Profile-zh.mp4"><img src="docs/video.svg" height="33" alt="打开 MP4"></a>
+  <a href="https://doi.org/10.5281/zenodo.23238318"><img src="docs/zenodo.svg" height="33" alt="Zenodo"></a>
+  <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><img src="docs/weights-zh.svg" height="33" alt="模型权重"></a>
+  <a href="#仓库代码"><img src="docs/code-zh.svg" height="33" alt="代码"></a>
+  <a href="#复现指南"><img src="docs/guide-zh.svg" height="33" alt="复现指南"></a>
 </p>
 
-<a href="https://li-shutong.github.io/LEI-Net/zh.html"><img src="docs/profiles-zh.webp" width="100%" alt="理论与合成电离图对照，及普洱站 2024 年逐月反演剖面"></a>
+<a href="https://li-shutong.github.io/LEI-Net/zh.html?play=1#film"><img src="docs/film-zh.webp" width="100%" alt="播放 87 秒的中文字幕短片"></a>
 
-<em>普洱站，2024 年，北京时间。蓝线为微调后，红线为微调前，绿色虚线为参考剖面。</em>
-
-<p><a href="https://li-shutong.github.io/LEI-Net/zh.html">逐月查看</a> · <a href="docs/fig_edp_cases.jpg">查看 12 个剖面</a> · <a href="docs/fig_translation.png">查看合成图对比</a></p>
+<p>同样使用普洱站的 50 张标注图，合成预训练使剖面 RMSE 降低了 <strong>76.8%</strong>。<br>直接训练 <strong>7.1725&nbsp;MHz</strong> &nbsp;→&nbsp; 预训练后微调 <strong>1.6611&nbsp;MHz</strong></p>
 
 </div>
 
 ## 方法
 
-电离图记录了不同频率的无线电回波及其虚高。LEI-Net 用物理模型生成带标签的训练样本，只需人工判读少量实测电离图，即可反演电子密度随高度的变化。
+电离图记录了不同频率的无线电回波及其虚高。本研究用物理模型生成带标签的训练样本，只需人工判读少量实测电离图，即可反演电子密度随高度的变化。
 
 1. <strong>物理模拟。</strong>用 IRI-2020 生成电子密度剖面，通过射线追踪得到对应的理论电离图。
 2. <strong>图像转换。</strong>用无需配对的理论图和无标注实测图训练 CycleGAN。转换后的合成图沿用原始模拟剖面作为标签。
 3. <strong>剖面反演。</strong>先用合成图与模拟剖面预训练反演网络，再用目标台站少量经人工判读的电离图微调。
+
+<div align="center">
+
+<a href="https://li-shutong.github.io/LEI-Net/zh.html#examples"><img src="docs/profiles-zh.webp" width="100%" alt="理论与合成电离图对照，及普洱站 2024 年逐月反演剖面"></a>
+
+<em>普洱站，2024 年，北京时间。蓝线为微调后，红线为微调前，绿色虚线为参考剖面。</em>
+
+<p><a href="https://li-shutong.github.io/LEI-Net/zh.html#examples">逐月查看</a> · <a href="docs/fig_edp_cases.jpg">查看 12 个剖面</a> · <a href="docs/fig_translation.png">查看合成图对比</a></p>
+
+</div>
 
 <details>
 <summary>查看完整方法流程图</summary>
@@ -50,9 +59,9 @@
 
 ## 需要多少张标注电离图？
 
-同样使用普洱站的 500 张标注电离图，直接训练的剖面 RMSE 为 3.2039 MHz，LEI-Net 为 1.2228 MHz，<strong>降低了 61.8%</strong>。
+同样使用普洱站的 500 张标注电离图，直接训练的剖面 RMSE 为 3.2039 MHz，预训练后微调为 1.2228 MHz，<strong>降低了 61.8%</strong>。
 
-| 标注图数 | 直接训练 RMSE (MHz) | LEI-Net RMSE (MHz) | LEI-Net R² |
+| 标注图数 | 直接训练 RMSE (MHz) | 预训练模型 RMSE (MHz) | 预训练模型 R² |
 | :--- | ---: | ---: | ---: |
 | 0 | — | <strong>2.0386</strong> | 0.8066 |
 | 50 | 7.1725 | <strong>1.6611</strong> | 0.8754 |
@@ -60,7 +69,7 @@
 | 300 | 6.0267 | <strong>1.2594</strong> | 0.9232 |
 | 500 | 3.2039 | <strong>1.2228</strong> | 0.9291 |
 
-剖面指标按等离子体频率（fNe）计算。标注图数为 0 时，仅使用合成样本预训练，不用标注实测图微调。
+剖面误差以等离子体频率（fNe）计算。标注图数为 0 时，仅使用合成样本预训练。
 
 ### 三站验证
 
@@ -79,7 +88,7 @@ foF2 表示 F2 层临界频率，hmF2 表示 F2 层电子密度峰值高度。[�
 ### 复现 12 个电子密度剖面
 
 1. 从 [Zenodo](https://doi.org/10.5281/zenodo.23238318) 下载 `model.py`、`detect.py` 和 `Imgs.zip`。保留原目录结构解压，内含普洱站 2024 年每月一张实测电离图和对应的参考剖面。
-2. 从 [GitHub Release v1.0.0](https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0) 下载 `model_before_adap.pth` 和 `model_after_adap.pth` 两份权重。
+2. 从 [GitHub Release v1.0.0](https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0) 下载 `model_before_adap.pth` 和 `model_after_adap.pth` 两份权重，每份约 1 GB。
 3. 核对 `detect.py` 中的图像和权重路径，在该脚本所在目录运行下方命令。
 
 ```bash
@@ -95,11 +104,9 @@ python detect.py
 <details>
 <summary>配置环境，用自己的数据训练和评估</summary>
 
-<strong>环境准备。</strong>以下命令使用 Bash。请根据硬件选择兼容的 [PyTorch](https://pytorch.org/get-started/locally/) 和 torchvision 版本。
+<strong>环境准备。</strong>克隆[代码仓库](https://github.com/li-shutong/LEI-Net)，在仓库根目录打开 Bash。请根据硬件选择兼容的 [PyTorch](https://pytorch.org/get-started/locally/) 和 torchvision 版本。
 
 ```bash
-git clone https://github.com/li-shutong/LEI-Net.git
-cd LEI-Net
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r gan/requirements.txt -r fne/requirements.txt
@@ -139,18 +146,4 @@ python test.py --test_dir real_test --model_path best_ionosphere_model.pth
 
 使用代码和示例数据时，请引用 Zenodo 记录 [10.5281/zenodo.23238318](https://doi.org/10.5281/zenodo.23238318)。
 
-<details>
-<summary>BibTeX · Zenodo</summary>
-
-```bibtex
-@dataset{label_efficient_ionogram_edp,
-  title     = {Code and data for 'A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms' ({LEI-Net})},
-  author    = {Zhang, Shuchang},
-  publisher = {Zenodo},
-  year      = {2026},
-  doi       = {10.5281/zenodo.23238318},
-  url       = {https://zenodo.org/records/23238318}
-}
-```
-
-</details>
+[下载 Zenodo 引用文件（.bib）](docs/zenodo.bib)

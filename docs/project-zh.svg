@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40">
+  <rect x=".6" y=".6" width="118.8" height="38.8" rx="19.4" stroke="#11364c" stroke-width="1.2" fill="#11364c"/>
+  <g color="#fff" transform="translate(14 10) scale(.83)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12h20"/></g>
+  <text x="73.5" y="25.3" text-anchor="middle" fill="#fff" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" font-size="15">项目主页</text>
+</svg>

@@ -1,34 +1,43 @@
 <div align="center">
 
-<h1>LEI-Net: A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
+<h1>A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
 
-Pretrain on synthetic ionograms, then fine-tune with a small set of labeled observations.
+<p>Shuchang&nbsp;Zhang,&nbsp;Ting&nbsp;Yan,&nbsp;Xinmiao&nbsp;Zhang, Chunhua&nbsp;Jiang,&nbsp;Tongxin&nbsp;Liu,&nbsp;Rui&nbsp;Gao, Guobin&nbsp;Yang,&nbsp;Wei&nbsp;Xu,&nbsp;Jing&nbsp;Liu</p>
 
 <p><strong>English</strong> · <a href="README_ZH.md">简体中文</a></p>
 
 <p>
-  <a href="https://li-shutong.github.io/LEI-Net/"><img src="docs/project.svg" height="34" alt="Project page"></a>
-  <a href="https://doi.org/10.5281/zenodo.23238318"><img src="docs/zenodo.svg" height="34" alt="Zenodo"></a>
-  <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><img src="docs/weights.svg" height="34" alt="Weights"></a>
-  <a href="#repository-code"><img src="docs/code.svg" height="34" alt="Code"></a>
-  <a href="#reproduction"><img src="docs/guide.svg" height="34" alt="Reproduce"></a>
+  <a href="https://li-shutong.github.io/LEI-Net/"><img src="docs/project.svg" height="33" alt="Project page"></a>
+  <a href="https://li-shutong.github.io/LEI-Net/film/Ionogram-Profile-en.mp4"><img src="docs/video.svg" height="33" alt="Open MP4"></a>
+  <a href="https://doi.org/10.5281/zenodo.23238318"><img src="docs/zenodo.svg" height="33" alt="Zenodo"></a>
+  <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><img src="docs/weights.svg" height="33" alt="Weights"></a>
+  <a href="#repository-code"><img src="docs/code.svg" height="33" alt="Code"></a>
+  <a href="#reproduction"><img src="docs/guide.svg" height="33" alt="Reproduce"></a>
 </p>
 
-<a href="https://li-shutong.github.io/LEI-Net/"><img src="docs/profiles.webp" width="100%" alt="Synthetic training pairs and monthly electron density profiles from Puer in 2024"></a>
+<a href="https://li-shutong.github.io/LEI-Net/?play=1#film"><img src="docs/film-en.webp" width="100%" alt="Play the 87-second video with English captions"></a>
 
-<em>Puer, 2024 (UTC+8). Blue shows the fine-tuned model, red the pretrained model and dashed green the reference.</em>
-
-<p><a href="https://li-shutong.github.io/LEI-Net/">Browse by month</a> · <a href="docs/fig_edp_cases.jpg">All 12 profiles</a> · <a href="docs/fig_translation.png">Image translation</a></p>
+<p>With 50 labeled ionograms from Puer, pretraining on synthetic data reduced profile RMSE by <strong>76.8%</strong>.<br>Direct training <strong>7.1725&nbsp;MHz</strong> &nbsp;→&nbsp; With pretraining <strong>1.6611&nbsp;MHz</strong></p>
 
 </div>
 
 ## Method
 
-An ionogram records how radio echoes vary with frequency and virtual height. LEI-Net uses a physical model to generate training labels, so only a small set of real ionograms needs manual interpretation.
+An ionogram records how radio echoes vary with frequency and virtual height. Physics-based simulations provide training labels. Only a small set of real ionograms requires expert interpretation.
 
 1. **Simulate.** Generate electron density profiles with IRI-2020 and use ray tracing to compute the corresponding ionograms.
 2. **Translate.** Train CycleGAN on theoretical ionograms and unpaired, unlabeled observations. Pair each translated image with its original simulated profile.
 3. **Retrieve.** Pretrain the inversion network on these pairs, then fine-tune it with a small number of manually scaled ionograms from the target station.
+
+<div align="center">
+
+<a href="https://li-shutong.github.io/LEI-Net/#examples"><img src="docs/profiles.webp" width="100%" alt="Synthetic training pairs and monthly electron density profiles from Puer in 2024"></a>
+
+<em>Puer, 2024 (UTC+8). Blue shows the fine-tuned model, red the pretrained model and dashed green the reference.</em>
+
+<p><a href="https://li-shutong.github.io/LEI-Net/#examples">Browse by month</a> · <a href="docs/fig_edp_cases.jpg">All 12 profiles</a> · <a href="docs/fig_translation.png">Image translation</a></p>
+
+</div>
 
 <details>
 <summary>View the full workflow</summary>
@@ -50,9 +59,9 @@ The examples at the top show epoch 90. The inversion experiments used epoch 70, 
 
 ## How many labeled ionograms are needed?
 
-With 500 labeled ionograms at Puer, LEI-Net achieved a profile RMSE of 1.2228 MHz. Direct training on the same labeled set yielded 3.2039 MHz, giving LEI-Net a **61.8% lower RMSE**.
+With 500 labeled ionograms at Puer, the pretrained model achieved a profile RMSE of 1.2228 MHz after fine-tuning. Direct training yielded 3.2039 MHz on the same split. Pretraining led to a **61.8% lower RMSE**.
 
-| Labeled images | Direct RMSE (MHz) | LEI-Net RMSE (MHz) | LEI-Net R² |
+| Labeled images | Direct RMSE (MHz) | Pretrained RMSE (MHz) | Pretrained R² |
 | :--- | ---: | ---: | ---: |
 | 0 | — | **2.0386** | 0.8066 |
 | 50 | 7.1725 | **1.6611** | 0.8754 |
@@ -60,7 +69,7 @@ With 500 labeled ionograms at Puer, LEI-Net achieved a profile RMSE of 1.2228 MH
 | 300 | 6.0267 | **1.2594** | 0.9232 |
 | 500 | 3.2039 | **1.2228** | 0.9291 |
 
-The profile metrics use plasma frequency (fNe). The zero-label row uses synthetic pretraining alone, without fine-tuning on labeled observations.
+Profile errors are measured in plasma frequency (fNe). At zero labels, the model uses synthetic training data alone.
 
 ### Evaluation at three stations
 
@@ -79,7 +88,7 @@ foF2 is the F2-layer critical frequency. hmF2 is the height of the F2-layer dens
 ### Reproduce the 12 electron density profiles
 
 1. Download `model.py`, `detect.py` and `Imgs.zip` from [Zenodo](https://doi.org/10.5281/zenodo.23238318). Extract the archive, keeping its directory structure. It contains one Puer ionogram and its reference profile for each month of 2024.
-2. Download `model_before_adap.pth` and `model_after_adap.pth` from [GitHub Release v1.0.0](https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0).
+2. Download `model_before_adap.pth` and `model_after_adap.pth` from [GitHub Release v1.0.0](https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0) (about 1 GB each).
 3. Check the image and checkpoint paths in `detect.py`, then run the following command from its directory.
 
 ```bash
@@ -95,11 +104,9 @@ These 12 examples illustrate the monthly comparisons. The full training and eval
 <details>
 <summary>Set up the environment and train on your own data</summary>
 
-**Environment.** The commands below use Bash. Choose [PyTorch](https://pytorch.org/get-started/locally/) and torchvision builds compatible with your hardware.
+**Environment.** Clone the [source repository](https://github.com/li-shutong/LEI-Net) and open a Bash shell in its root directory. Choose [PyTorch](https://pytorch.org/get-started/locally/) and torchvision builds compatible with your hardware.
 
 ```bash
-git clone https://github.com/li-shutong/LEI-Net.git
-cd LEI-Net
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r gan/requirements.txt -r fne/requirements.txt
@@ -139,18 +146,4 @@ python test.py --test_dir real_test --model_path best_ionosphere_model.pth
 
 For the code and example data, cite the Zenodo record [10.5281/zenodo.23238318](https://doi.org/10.5281/zenodo.23238318).
 
-<details>
-<summary>BibTeX · Zenodo</summary>
-
-```bibtex
-@dataset{label_efficient_ionogram_edp,
-  title     = {Code and data for 'A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms' ({LEI-Net})},
-  author    = {Zhang, Shuchang},
-  publisher = {Zenodo},
-  year      = {2026},
-  doi       = {10.5281/zenodo.23238318},
-  url       = {https://zenodo.org/records/23238318}
-}
-```
-
-</details>
+[Download the Zenodo citation (.bib)](docs/zenodo.bib)
