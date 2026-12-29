@@ -112,10 +112,9 @@ tbody tr:hover{background:#f6f7f8}
 #reproduction{padding-top:26px}
 #reproduction summary{padding:6px 0}
 #reproduction p,#reproduction li{font-size:15px;line-height:1.7;font-family:var(--sans)}
-#reproduction ol code{display:inline-block;max-width:100%;line-height:1.35}
+#reproduction ol code{white-space:nowrap}
 #reproduction ol a,#reproduction .note a{text-decoration:underline}
 #reproduction ol a:hover,#reproduction .note a:hover{text-decoration-thickness:2px}
-#reproduction ol a code{text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:inherit}
 #reproduction>.snippet{margin:14px 0 12px}
 #reproduction p.note{font-size:14px}
 ol{padding-left:1.5em;margin-top:9px}

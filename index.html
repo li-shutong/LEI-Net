@@ -29,7 +29,7 @@
 <link rel="alternate" hreflang="en" href="https://li-shutong.github.io/LEI-Net/">
 <link rel="alternate" hreflang="zh-Hans" href="https://li-shutong.github.io/LEI-Net/zh.html">
 <link rel="preload" href="docs/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ad9ab2e730">
+<link rel="stylesheet" href="style.css?v=63f6acda02">
 <script src="site.js?v=7460b54135" defer></script>
 </head>
 <body id="top">
@@ -167,14 +167,14 @@
  <h2 id="reproduction-heading">Reproduce the monthly profiles</h2>
  <ol>
   <li>Download <code>model.py</code>, <code>detect.py</code> and <code>Imgs.zip</code> from <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a>. Keep the scripts together and unzip the data with the original folder structure.</li>
-  <li>Download both checkpoints, <a href="https://github.com/li-shutong/LEI-Net/releases/download/v1.0.0/model_before_adap.pth"><code>model_before_adap.pth</code></a> and <a href="https://github.com/li-shutong/LEI-Net/releases/download/v1.0.0/model_after_adap.pth"><code>model_after_adap.pth</code></a> (about 1 GB each).</li>
-  <li>Set the data and checkpoint paths in <code>detect.py</code>. Run this command from the script directory.</li>
+  <li>Download both checkpoints, <a href="https://github.com/li-shutong/LEI-Net/releases/download/v1.0.0/model_before_adap.pth"><code>model_before_adap.pth</code></a> and <a href="https://github.com/li-shutong/LEI-Net/releases/download/v1.0.0/model_after_adap.pth"><code>model_after_adap.pth</code></a> (about 1&nbsp;GB each).</li>
+  <li>In <code>detect.py</code>, set the data and checkpoint paths. Run this command from the same directory.</li>
  </ol>
  <div class="snippet">
  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
  <pre tabindex="0"><code>python detect.py</code></pre>
 </div>
- <p class="note">The <a class="detail" href="docs/fig_edp_cases.jpg">12 monthly comparisons</a> show the predictions before and after fine-tuning alongside reference profiles from Puer in 2024. Reproducing the table requires the full test set.</p>
+ <p class="note">The <a class="detail" href="docs/fig_edp_cases.jpg">12 monthly comparisons</a> pair predictions before and after fine-tuning with reference profiles from Puer in 2024. The table requires the full test set.</p>
  <details id="training">
   <summary>Training CycleGAN and the foF2 model</summary>
   <p>Clone the <a href="https://github.com/li-shutong/LEI-Net">repository</a> and open Bash in its root. Use compatible versions of <a href="https://pytorch.org/get-started/locally/">PyTorch</a> and torchvision.</p>
