@@ -7,17 +7,18 @@
 <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 <p>
+  <a href="https://li-shutong.github.io/LEI-Net/zh.html"><img src="docs/project.svg" height="34" alt="项目主页"></a>
   <a href="https://doi.org/10.5281/zenodo.23238318"><img src="docs/zenodo.svg" height="34" alt="Zenodo"></a>
   <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><img src="docs/weights.svg" height="34" alt="模型权重"></a>
   <a href="#仓库代码"><img src="docs/code.svg" height="34" alt="源代码"></a>
   <a href="#复现指南"><img src="docs/guide.svg" height="34" alt="复现指南"></a>
 </p>
 
-<a href="docs/fig_edp_cases.jpg"><img src="docs/profiles-zh.webp" width="100%" alt="理论与合成电离图对照，及普洱站 2024 年逐月反演剖面"></a>
+<a href="https://li-shutong.github.io/LEI-Net/zh.html"><img src="docs/profiles-zh.webp" width="100%" alt="理论与合成电离图对照，及普洱站 2024 年逐月反演剖面"></a>
 
 <em>普洱站，2024 年，北京时间。蓝线为微调后，红线为微调前，绿色虚线为参考剖面。</em>
 
-<p><a href="docs/fig_edp_cases.jpg">查看 12 个剖面</a> · <a href="docs/fig_translation.png">查看合成图对比</a></p>
+<p><a href="https://li-shutong.github.io/LEI-Net/zh.html">逐月查看</a> · <a href="docs/fig_edp_cases.jpg">查看 12 个剖面</a> · <a href="docs/fig_translation.png">查看合成图对比</a></p>
 
 </div>
 

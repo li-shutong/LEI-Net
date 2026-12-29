@@ -7,17 +7,18 @@ Pretrain on synthetic ionograms, then fine-tune with a small set of labeled obse
 <p><strong>English</strong> · <a href="README_ZH.md">简体中文</a></p>
 
 <p>
+  <a href="https://li-shutong.github.io/LEI-Net/"><img src="docs/project.svg" height="34" alt="Project page"></a>
   <a href="https://doi.org/10.5281/zenodo.23238318"><img src="docs/zenodo.svg" height="34" alt="Zenodo"></a>
   <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><img src="docs/weights.svg" height="34" alt="Weights"></a>
   <a href="#repository-code"><img src="docs/code.svg" height="34" alt="Code"></a>
   <a href="#reproduction"><img src="docs/guide.svg" height="34" alt="Reproduce"></a>
 </p>
 
-<a href="docs/fig_edp_cases.jpg"><img src="docs/profiles.webp" width="100%" alt="Synthetic training pairs and monthly electron density profiles from Puer in 2024"></a>
+<a href="https://li-shutong.github.io/LEI-Net/"><img src="docs/profiles.webp" width="100%" alt="Synthetic training pairs and monthly electron density profiles from Puer in 2024"></a>
 
 <em>Puer, 2024 (UTC+8). Blue shows the fine-tuned model, red the pretrained model and dashed green the reference.</em>
 
-<p><a href="docs/fig_edp_cases.jpg">All 12 profiles</a> · <a href="docs/fig_translation.png">Image translation</a></p>
+<p><a href="https://li-shutong.github.io/LEI-Net/">Browse by month</a> · <a href="docs/fig_edp_cases.jpg">All 12 profiles</a> · <a href="docs/fig_translation.png">Image translation</a></p>
 
 </div>
 
