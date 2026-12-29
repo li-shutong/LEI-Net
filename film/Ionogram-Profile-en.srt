@@ -1,0 +1,72 @@
+﻿1
+00:00:00,000 --> 00:00:05,500
+A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms
+
+2
+00:00:05,520 --> 00:00:09,950
+An ionosonde sends radio waves upward and times their return.
+
+3
+00:00:09,950 --> 00:00:14,580
+An ionogram plots echo delay as virtual height against frequency.
+
+4
+00:00:14,580 --> 00:00:19,760
+To recover a density profile, experts trace the echoes through the noise.
+
+5
+00:00:19,760 --> 00:00:25,390
+Puer alone contributed 8,044 ionograms. Tracing each one by hand takes time.
+
+6
+00:00:25,390 --> 00:00:30,130
+Automation is faster, but echoes and noise vary from station to station.
+
+7
+00:00:30,130 --> 00:00:35,120
+Outside its training distribution, a model can mistake noise for an echo.
+
+8
+00:00:35,200 --> 00:00:38,810
+Start with a density profile, then synthesize its ionogram.
+
+9
+00:00:38,810 --> 00:00:42,210
+IRI-2020 models how electron density varies with altitude.
+
+10
+00:00:42,210 --> 00:00:45,890
+Ray tracing gives the virtual height of each returning echo.
+
+11
+00:00:45,890 --> 00:00:51,580
+CycleGAN learns realistic echo textures from unlabeled ionograms.
+
+12
+00:00:51,580 --> 00:00:57,690
+We pretrain the network on synthetic ionograms paired with known profiles.
+
+13
+00:00:57,690 --> 00:01:03,670
+At Puer, we fine-tune on just 50 manually scaled ionograms.
+
+14
+00:01:03,670 --> 00:01:07,270
+Compare the retrieved profiles with the reference for this observation.
+
+15
+00:01:07,270 --> 00:01:11,820
+Here, fine-tuning brings the profile closer to the reference at 150–250 km.
+
+16
+00:01:11,820 --> 00:01:15,910
+Both models were trained with the same 50 labeled observations.
+
+17
+00:01:15,910 --> 00:01:21,050
+Pretraining followed by fine-tuning cuts profile RMSE by 76.8%.
+
+18
+00:01:21,350 --> 00:01:26,950
+Code and data · Zenodo
+10.5281/zenodo.23238318

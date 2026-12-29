@@ -1,32 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pretrain on synthetic ionograms, then fine-tune with a small set of labeled observations.">
-  <title>LEI-Net · Electron density profiles from ionograms</title>
-  <link rel="icon" type="image/svg+xml" href="docs/mark.svg">
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="With 50 labeled ionograms from Puer, synthetic pretraining reduced profile RMSE by 76.8% compared with direct training. Explore the measurements, method and code.">
+<meta name="author" content="Shuchang Zhang">
+<meta name="author" content="Ting Yan">
+<meta name="author" content="Xinmiao Zhang">
+<meta name="author" content="Chunhua Jiang">
+<meta name="author" content="Tongxin Liu">
+<meta name="author" content="Rui Gao">
+<meta name="author" content="Guobin Yang">
+<meta name="author" content="Wei Xu">
+<meta name="author" content="Jing Liu">
+<title>A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms</title>
+<link rel="canonical" href="https://li-shutong.github.io/LEI-Net/">
+<meta property="og:title" content="A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms">
+<meta property="og:description" content="With 50 labeled ionograms from Puer, synthetic pretraining reduced profile RMSE by 76.8% compared with direct training. Explore the measurements, method and code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://li-shutong.github.io/LEI-Net/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://li-shutong.github.io/LEI-Net/film/preview-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="docs/mark.svg">
+<link rel="alternate" hreflang="en" href="https://li-shutong.github.io/LEI-Net/">
+<link rel="alternate" hreflang="zh-Hans" href="https://li-shutong.github.io/LEI-Net/zh.html">
+<link rel="stylesheet" href="style.css">
+<script src="forward.js" defer></script><script src="site.js" defer></script>
 </head>
 <body id="top">
+<a class="skip" href="#content">Skip to content</a>
 <header>
-  <h1 lang="en"><span>LEI-Net:</span> A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
-  <p>Pretrain on synthetic ionograms, then fine-tune with a small set of labeled observations.</p>
-  <div class="lang"><strong>English</strong><span>·</span><a id="switch" hreflang="zh-Hans" lang="zh-Hans" href="zh.html">简体中文</a></div>
-  <nav aria-label="Resources">
-    <a href="https://doi.org/10.5281/zenodo.23238318"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8.5" ry="3.1"/><path d="M3.5 5v14a8.5 3.1 0 0 0 17 0V5M3.5 12a8.5 3.1 0 0 0 17 0"/></svg>Zenodo</a>
-    <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Weights</a>
-    <a href="https://github.com/li-shutong/LEI-Net"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 1.5 12 8 19m8-14 6.5 7-6.5 7"/></svg>Code</a>
-    <a href="#reproduction"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>Reproduce</a>
-  </nav>
+<div class="mast"><a href="#top" class="brand"><img alt="" src="docs/mark.svg" width="24" height="24">Ionogram inversion</a>
+<div class="jump"><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#reproduction">Reproduce</a></div><div class="lang"><b lang="en" aria-current="page">EN</b><a href="zh.html" id="switch" hreflang="zh-Hans" lang="zh-Hans">中文</a></div></div>
+<h1 lang="en">A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
+<div class="byline" role="group" aria-label="Authors" lang="en"><span class="author-group"><span class="paper-author">Shuchang Zhang</span> <span class="paper-author">Ting Yan</span> <span class="paper-author">Xinmiao Zhang</span> <span class="paper-author">Chunhua Jiang</span></span> <span class="author-group"><span class="paper-author">Tongxin Liu</span> <span class="paper-author">Rui Gao</span> <span class="paper-author">Guobin Yang</span> <span class="paper-author">Wei Xu</span> <span class="paper-author">Jing Liu</span></span></div>
+<nav aria-label="Research resources"><a href="https://github.com/li-shutong/LEI-Net"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 1.5 12 8 19m8-14 6.5 7-6.5 7"/></svg>Code</a><a href="https://doi.org/10.5281/zenodo.23238318"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8.5" ry="3.1"/><path d="M3.5 5v14a8.5 3.1 0 0 0 17 0V5M3.5 12a8.5 3.1 0 0 0 17 0"/></svg>Zenodo data</a><a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Weights</a><a href="#reproduction"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>Quick start</a></nav>
 </header>
-<main>
+<main id="content">
+
+<section class="film" id="film" aria-label="A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms">
+ <div class="media">
+ <div class="film-frame">
+  <video id="movie" width="1280" height="720" playsinline muted controls preload="none" poster="film/station.webp" src="film/Ionogram-Profile-en.mp4" aria-label="A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms · Silent video · English captions"><a href="film/Ionogram-Profile-en.mp4">A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms [MP4]</a></video>
+  <button id="start" type="button" hidden aria-label="Play · A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms">
+    <span class="play-disc"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></span><span class="play-title">Play video</span><time datetime="PT87S">1:27</time>
+  </button>
+ </div>
+ <div class="transport" role="group" aria-label="Playback" hidden>
+  <button id="toggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <span id="elapsed">0:00</span>
+  <input type="range" id="seek" min="0" max="87" step="0.041666666667" value="0" aria-label="Playback position">
+  <span>1:27</span>
+  <button id="expand" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4m-6 16v-5H4m16 0h-5v5"/></svg></button>
+ </div>
+ </div>
+ <div class="contents">
+  <div class="contents-head"><h2>Film chapters</h2><a class="get" href="film/Ionogram-Profile-en.mp4" download aria-label="Download film MP4"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> MP4</a></div>
+  <div class="seek" role="group" aria-label="Play from a chapter"><button type="button" data-time="0" aria-current="true" ><time datetime="PT0S">0:00</time><span>Vertical sounding</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="14.58" ><time datetime="PT14.58S">0:14</time><span>Tracing by hand</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="25.39" ><time datetime="PT25.39S">0:25</time><span>Domain shift</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="35.16" ><time datetime="PT35.16S">0:35</time><span>Synthetic training pairs</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="57.69" ><time datetime="PT57.69S">0:57</time><span>Fine-tuning at Puer</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button><button type="button" data-time="71.82" ><time datetime="PT71.82S">1:11</time><span>Profile accuracy</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg></button></div>
+  <p class="quiet">Silent video · English captions · <a download href="film/Ionogram-Profile-en.srt" aria-label="Download captions SRT">SRT</a></p>
+ </div>
+</section>
+<section class="strip" aria-labelledby="ablation-title">
+ <div class="strip-brief"><h2 id="ablation-title">50 labeled ionograms</h2><span>Puer · fNe profile RMSE</span></div>
+ <div class="score"><span>Direct training</span><b>7.1725 <small>MHz</small></b></div>
+ <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></div>
+ <div class="score improved"><span>After fine-tuning</span><b>1.6611 <small>MHz</small></b></div>
+ <a class="change" href="#results"><b>76.8%</b><span>lower RMSE <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></span></a>
+</section>
+<section id="method">
+<h2>Learning from synthetic ionograms</h2>
+<p>An ionosonde measures how long radio echoes take to return at each frequency. Tracing faint echoes by hand takes time. Automated methods can misread them at a new station where interference and echo patterns differ.</p>
+<div class="workflow">
+ <figure><a class="detail" href="docs/fig_pipeline.jpg"><img loading="lazy" src="docs/fig_pipeline.jpg" alt="Profile inversion, from simulation to fine-tuning"></a>
+ <figcaption><a class="detail" href="docs/fig_pipeline.jpg"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg> Full workflow</a> · <a class="detail" href="docs/fig_supervision_vs_proposed.jpg">Compare supervised training</a></figcaption></figure>
+ <ol><li><b>Simulate profiles</b><p>Ray tracing converts an IRI-2020 electron density profile into a theoretical ionogram. The original profile supplies the label.</p></li><li><b>Learn from real echoes</b><p>CycleGAN learns the appearance of unlabeled observations. The translated image keeps its simulated profile as the training label.</p></li><li><b>Adapt to a new station</b><p>Pretrain the inversion network on these synthetic pairs. Fine-tune it on a small set of ionograms interpreted by experts at the target station.</p></li></ol>
+</div>
+</section>
+<section id="forward" aria-labelledby="forward-label" hidden>
+ <h2 id="forward-label">How a profile produces an ionogram</h2>
+ <p>Change the station, time or frequency. The two teal dots show where the wave turns and the virtual height inferred from its travel time.</p>
+ <figure>
+  <div class="lab">
+   <div class="lab-top">
+    <div class="site-picker" role="group" aria-label="Station"><button type="button" data-site="puer" aria-pressed="true">Puer</button><button type="button" data-site="daofu" aria-pressed="false">Daofu</button><button type="button" data-site="zhangye" aria-pressed="false">Zhangye</button></div>
+    <div class="peak" id="peak"></div>
+   </div>
+   <div class="drawings">
+    <div><h3>Electron density profile</h3><svg id="density" viewBox="0 0 434 265" role="img" aria-label="Modeled density versus altitude"></svg></div>
+    <div><h3>Theoretical ionogram</h3><svg id="ionogram" viewBox="0 0 434 265" role="img" aria-label="Modeled echo virtual height versus frequency"></svg></div>
+   </div>
+   <div class="lab-controls">
+    <button type="button" id="sun" aria-label="Animate one day"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.54-.84l13 8.2a1 1 0 0 1 0 1.68l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+    <label for="clock">1 Mar 2024</label>
+    <input id="clock" type="range" min="0" max="47" step="1" value="21" aria-label="Time in UTC+8">
+    <output id="readout" for="clock">10:30</output><span>UTC+8</span>
+   </div>
+   <div class="lab-controls freq">
+    <label for="freq">Radio frequency</label>
+    <input id="freq" type="range" min="0" max="350" step="1" value="206" aria-label="Radio frequency in MHz">
+    <output id="selected-frequency" for="freq">10.24</output><span>MHz</span>
+   </div>
+   <div id="return-info" class="return-info"></div>
+  </div>
+  <figcaption>Illustration using IRI-2020 profiles at half-hour intervals and a cold plasma model that neglects the magnetic field. Gold marks the density peak. Waves above the critical frequency pass through.</figcaption>
+ </figure>
+</section>
 <section id="examples" aria-labelledby="examples-heading">
-  <h2 id="examples-heading" class="visually-hidden">Training examples and monthly retrievals</h2>
-  <div class="compare">
+  <h2 id="examples-heading" >Synthetic examples and monthly profiles</h2>
+  <p class="explain">The synthetic examples illustrate the image translation step. Independently, each month shows a profile retrieved from a real observation at Puer in 2024.</p><div class="compare">
     <figure class="synthetic">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5zm0 4 10 5 10-5M2 16l10 5 10-5"/></svg>Synthetic training data</h3>
       <div class="pairs">
@@ -46,7 +131,7 @@
             <img src="docs/panels/synthetic-3.jpg" width="585" height="585" alt="Synthetic ionogram 3">
           </a>
       </div>
-      <figcaption>Ray-traced ionograms above, CycleGAN outputs below.</figcaption>
+      <figcaption>Top · Ray tracing　/　Bottom · CycleGAN, epoch 90</figcaption>
     </figure>
     <figure class="profile">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v19h18M6 18c9-1 14-3 14-7s-6-6-13-7"/></svg>Retrieved electron density</h3>
@@ -75,56 +160,27 @@
     <span class="legend"><i class="after"></i>After tuning<i class="before"></i>Before tuning<i class="gt"></i>Reference</span>
     <a class="detail" href="docs/fig_edp_cases.jpg">All 12 profiles</a>
   </div>
-</section>
-<section id="method">
-<h2>Method</h2>
-
-<p>An ionogram records how radio echoes vary with frequency and virtual height. LEI-Net uses a physical model to generate training labels, so only a small set of real ionograms needs manual interpretation.</p>
-
-<ol>
-  <li><strong>Simulate.</strong> Generate electron density profiles with IRI-2020 and use ray tracing to compute the corresponding ionograms.</li>
-  <li><strong>Translate.</strong> Train CycleGAN on theoretical ionograms and unpaired, unlabeled observations. Pair each translated image with its original simulated profile.</li>
-  <li><strong>Retrieve.</strong> Pretrain the inversion network on these pairs, then fine-tune it with a small number of manually scaled ionograms from the target station.</li>
-</ol>
-
-<details>
-<summary>View the full workflow</summary>
-
-<a class="detail" href="docs/fig_pipeline.jpg"><img loading="lazy" style="max-width:100%;margin:auto" src="docs/fig_pipeline.jpg" alt="From IRI-2020 profiles to a trained inversion network"></a>
-
-<a href="docs/fig_supervision_vs_proposed.jpg">Comparison with supervised training</a>
-
-</details>
-
-<details>
-<summary>Compare CycleGAN outputs across training epochs</summary>
-
-<a class="detail" href="docs/fig_translation.png"><img loading="lazy" style="max-width:100%;margin:auto" src="docs/fig_translation.png" alt="Three examples at epochs 10, 60, 90 and 140 with cycle reconstructions"></a>
-
-<p class="note">The examples at the top show epoch 90. The inversion experiments used epoch 70, selected for its performance on real ionograms.</p>
-
-</details>
-
-</section>
-
+<details><summary>Compare the CycleGAN training epochs</summary>
+ <a class="detail" href="docs/fig_translation.png"><img loading="lazy" src="docs/fig_translation.png" alt="CycleGAN examples at epochs 10, 60, 90 and 140"></a>
+ <p class="note">The examples above show epoch 90. The inversion experiments used epoch 70, selected for its performance on real ionograms.</p></details></section>
 <section id="results">
 <h2>How many labeled ionograms are needed?</h2>
 
-<p>With 500 labeled ionograms at Puer, LEI-Net achieved a profile RMSE of 1.2228 MHz. Direct training on the same labeled set yielded 3.2039 MHz, giving LEI-Net a <strong>61.8% lower RMSE</strong>.</p>
+<p>With 500 labeled ionograms at Puer, the pretrained model achieved a profile RMSE of 1.2228 MHz after fine-tuning. Direct training yielded 3.2039 MHz on the same split. Pretraining led to a <strong>61.8% lower RMSE</strong>.</p>
 
 <div class="tablewrap"><table class="results">
   <caption class="visually-hidden">Plasma frequency profiles at Puer with different numbers of labeled ionograms</caption>
-  <thead><tr><th scope="col">Labeled images</th><th scope="col">Direct <span>RMSE (MHz)</span></th><th scope="col">LEI-Net <span>RMSE (MHz)</span></th><th scope="col">LEI-Net <span>R²</span></th></tr></thead>
+  <thead><tr><th scope="col">Labeled images</th><th scope="col">Direct <span>RMSE (MHz)</span></th><th scope="col">Pretrained <span>RMSE (MHz)</span></th><th scope="col">Pretrained <span>R²</span></th></tr></thead>
   <tbody>
-    <tr><th scope="row">0</th><td>—</td><td>2.0386</td><td>0.8066</td></tr>
-    <tr><th scope="row">50</th><td>7.1725</td><td>1.6611</td><td>0.8754</td></tr>
-    <tr><th scope="row">100</th><td>9.8063</td><td>1.6079</td><td>0.8846</td></tr>
-    <tr><th scope="row">300</th><td>6.0267</td><td>1.2594</td><td>0.9232</td></tr>
-    <tr><th scope="row">500</th><td>3.2039</td><td>1.2228</td><td>0.9291</td></tr>
+    <tr><th scope="row">0</th><td>—</td><td class="rmse"><i aria-hidden="true" style="--value:20.386%"></i>2.0386</td><td>0.8066</td></tr>
+    <tr class="target-row"><th scope="row">50</th><td class="rmse"><i aria-hidden="true" style="--value:71.725%"></i>7.1725</td><td class="rmse"><i aria-hidden="true" style="--value:16.611%"></i>1.6611</td><td>0.8754</td></tr>
+    <tr><th scope="row">100</th><td class="rmse"><i aria-hidden="true" style="--value:98.063%"></i>9.8063</td><td class="rmse"><i aria-hidden="true" style="--value:16.079%"></i>1.6079</td><td>0.8846</td></tr>
+    <tr><th scope="row">300</th><td class="rmse"><i aria-hidden="true" style="--value:60.267%"></i>6.0267</td><td class="rmse"><i aria-hidden="true" style="--value:12.594%"></i>1.2594</td><td>0.9232</td></tr>
+    <tr><th scope="row">500</th><td class="rmse"><i aria-hidden="true" style="--value:32.039%"></i>3.2039</td><td class="rmse"><i aria-hidden="true" style="--value:12.228%"></i>1.2228</td><td>0.9291</td></tr>
   </tbody>
 </table></div>
 
-<p class="note">The profile metrics use plasma frequency (fNe). The zero-label row uses synthetic pretraining alone, without fine-tuning on labeled observations.</p>
+<p class="note">Profile errors are measured in plasma frequency (fNe). At zero labels, the model uses synthetic training data alone.</p>
 
 <h3>Evaluation at three stations</h3>
 
@@ -140,7 +196,7 @@
   </tbody>
 </table></div>
 
-<p class="note">foF2 is the F2-layer critical frequency. hmF2 is the height of the F2-layer density peak. <a href="docs/fig_stations.jpg">Station map</a></p>
+<p class="note">foF2 is the F2-layer critical frequency. hmF2 is the height of the F2-layer density peak. <a class="detail" href="docs/fig_stations.jpg">Station map</a></p>
 
 </section>
 
@@ -151,7 +207,7 @@
 
 <ol>
   <li>Download <code>model.py</code>, <code>detect.py</code> and <code>Imgs.zip</code> from <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a>. Extract the archive, keeping its directory structure. It contains one Puer ionogram and its reference profile for each month of 2024.</li>
-  <li>Download <code>model_before_adap.pth</code> and <code>model_after_adap.pth</code> from <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0">GitHub Release v1.0.0</a>.</li>
+  <li>Download <code>model_before_adap.pth</code> and <code>model_after_adap.pth</code> from <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0">GitHub Release v1.0.0</a> (about 1 GB each).</li>
   <li>Check the image and checkpoint paths in <code>detect.py</code>, then run the following command from its directory.</li>
 </ol>
 
@@ -169,13 +225,11 @@
 <details>
 <summary>Set up the environment and train on your own data</summary>
 
-<p><strong>Environment.</strong> The commands below use Bash. Choose <a href="https://pytorch.org/get-started/locally/">PyTorch</a> and torchvision builds compatible with your hardware.</p>
+<p><strong>Environment.</strong> Clone the <a href="https://github.com/li-shutong/LEI-Net">source repository</a> and open a Bash shell in its root directory. Choose <a href="https://pytorch.org/get-started/locally/">PyTorch</a> and torchvision builds compatible with your hardware.</p>
 
 <div class="snippet">
   <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>git clone https://github.com/li-shutong/LEI-Net.git
-cd LEI-Net
-python3 -m venv .venv
+  <pre tabindex="0"><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r gan/requirements.txt -r fne/requirements.txt</code></pre>
 </div>
@@ -220,22 +274,7 @@ python test.py --test_dir real_test --model_path best_ionosphere_model.pth</code
 
 <p>For the code and example data, cite the Zenodo record <a href="https://doi.org/10.5281/zenodo.23238318">10.5281/zenodo.23238318</a>.</p>
 
-<details>
-<summary>BibTeX · Zenodo</summary>
-
-<div class="snippet">
-  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">Copy</span></button>
-  <pre tabindex="0"><code>@dataset{label_efficient_ionogram_edp,
-  title     = {Code and data for 'A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms' ({LEI-Net})},
-  author    = {Zhang, Shuchang},
-  publisher = {Zenodo},
-  year      = {2026},
-  doi       = {10.5281/zenodo.23238318},
-  url       = {https://zenodo.org/records/23238318}
-}</code></pre>
-</div>
-
-</details>
+<p><a href="docs/zenodo.bib" download>Download the Zenodo citation (.bib)</a></p>
 
 </section>
 </main>
