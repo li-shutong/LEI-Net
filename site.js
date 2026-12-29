@@ -88,7 +88,7 @@
   window.addEventListener('hashchange', () => reveal(location.hash.slice(1), true));
   window.addEventListener('load', () => {
     const params = new URLSearchParams(location.search);
-    for (const id of ['forward','chapters','stations','reproduction','training']) {
+    for (const id of ['forward','chapters','stations','training']) {
       if (params.getAll('open').includes(id)) reveal(id);
     }
     reveal(location.hash.slice(1), true);
@@ -129,7 +129,7 @@
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        label.textContent = zh ? '已选中，请复制' : 'Selected, copy manually';
+        label.textContent = zh ? '已选中' : 'Selected';
       }
       clearTimeout(timer);
       timer = setTimeout(() => { label.textContent = initial; }, 2500);

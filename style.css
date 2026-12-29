@@ -106,11 +106,17 @@ thead span{display:block;font-size:13px;font-weight:400;color:var(--muted);line-
 tbody tr:hover{background:#f6f7f8}
 .note{margin:10px 0 14px}
 .note a{white-space:nowrap}
-#stations>summary,#reproduction>summary{min-height:42px}
-#stations[open],#reproduction[open]{padding-bottom:15px}
+#stations>summary,#training>summary{min-height:42px}
+#stations[open],#training[open]{padding-bottom:15px}
 #reproduction,#training{border-top:1px solid var(--hairline)}
+#reproduction{padding-top:26px}
 #reproduction summary{padding:6px 0}
 #reproduction p,#reproduction li{font-size:15px;line-height:1.7;font-family:var(--sans)}
+#reproduction ol code{display:inline-block;max-width:100%;line-height:1.35}
+#reproduction ol a,#reproduction .note a{text-decoration:underline}
+#reproduction ol a:hover,#reproduction .note a:hover{text-decoration-thickness:2px}
+#reproduction ol a code{text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:inherit}
+#reproduction>.snippet{margin:14px 0 12px}
 #reproduction p.note{font-size:14px}
 ol{padding-left:1.5em;margin-top:9px}
 li+li{margin-top:8px}
@@ -161,9 +167,12 @@ html:has(dialog[open]){overflow:hidden}
   thead th{font-size:13px}
   thead span{font-size:12px}
   .note,footer{font-size:13px}
-  .snippet{padding-right:0;padding-top:38px}
-  .copy{top:5px}
-  pre{font-size:13px;padding-top:4px}
+  #training .snippet{padding-right:0;padding-top:38px}
+  #training .copy{top:5px}
+  pre{font-size:13px}
+  #training pre{padding-top:4px}
+  #reproduction{padding-top:21px}
+  #reproduction>.snippet{padding-right:76px}
   dialog{padding:12px}
   dialog form{font-size:13px}
 }
