@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用合成电离图预训练，再用少量标注观测微调，反演电子密度剖面。">
+  <title>LEI-Net · 从电离图反演电子密度剖面</title>
+  <link rel="icon" type="image/svg+xml" href="docs/mark.svg">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<header>
+  <h1 lang="en"><span>LEI-Net:</span> A Label-Efficient Model for Automatically<br> Extracting Electron Density Profile from Ionograms</h1>
+  <p>用合成电离图预训练，再用少量标注观测微调，反演电子密度剖面。</p>
+  <div class="lang"><a id="switch" hreflang="en" lang="en" href="index.html">English</a><span>·</span><strong>简体中文</strong></div>
+  <nav aria-label="项目资源">
+    <a href="https://doi.org/10.5281/zenodo.23238318"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8.5" ry="3.1"/><path d="M3.5 5v14a8.5 3.1 0 0 0 17 0V5M3.5 12a8.5 3.1 0 0 0 17 0"/></svg>Zenodo</a>
+    <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>模型权重</a>
+    <a href="https://github.com/li-shutong/LEI-Net"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 1.5 12 8 19m8-14 6.5 7-6.5 7"/></svg>源代码</a>
+    <a href="#reproduction"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>复现指南</a>
+  </nav>
+</header>
+<main>
+<section id="examples" aria-labelledby="examples-heading">
+  <h2 id="examples-heading" class="visually-hidden">训练样本与逐月反演结果</h2>
+  <div class="compare">
+    <figure class="synthetic">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5zm0 4 10 5 10-5M2 16l10 5 10-5"/></svg>合成训练样本</h3>
+      <div class="pairs">
+          <a class="pair detail" href="docs/fig_translation.png" aria-label="查看 CycleGAN 各轮次对比图 · 1">
+            <img src="docs/panels/theory-1.jpg" width="585" height="585" alt="理论电离图 1">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
+            <img src="docs/panels/synthetic-1.jpg" width="585" height="585" alt="合成电离图 1">
+          </a>
+          <a class="pair detail" href="docs/fig_translation.png" aria-label="查看 CycleGAN 各轮次对比图 · 2">
+            <img src="docs/panels/theory-2.jpg" width="585" height="585" alt="理论电离图 2">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
+            <img src="docs/panels/synthetic-2.jpg" width="585" height="585" alt="合成电离图 2">
+          </a>
+          <a class="pair detail" href="docs/fig_translation.png" aria-label="查看 CycleGAN 各轮次对比图 · 3">
+            <img src="docs/panels/theory-3.jpg" width="585" height="585" alt="理论电离图 3">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
+            <img src="docs/panels/synthetic-3.jpg" width="585" height="585" alt="合成电离图 3">
+          </a>
+      </div>
+      <figcaption>上排为射线追踪生成的理论电离图，下排为对应的合成图。</figcaption>
+    </figure>
+    <figure class="profile">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v19h18M6 18c9-1 14-3 14-7s-6-6-13-7"/></svg>实测电离图反演剖面</h3>
+      <a class="plot detail" href="docs/panels/profile-3.png">
+        <img id="curve" src="docs/panels/profile-3.png" alt="普洱 · 3 月 1 日 10:30:00 · 电子密度剖面">
+      </a>
+      <figcaption><button hidden id="left" type="button" aria-label="上个月"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button><span id="date" aria-live="polite">普洱 · 3 月 1 日 10:30:00</span><button hidden id="right" type="button" aria-label="下个月"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></figcaption>
+    </figure>
+  </div>
+  <div hidden class="months" role="group" aria-label="普洱站，2024 年，北京时间">
+    <button type="button" data-month="1" data-date="普洱 · 1 月 1 日 14:30:01" aria-pressed="false">1 月</button>
+    <button type="button" data-month="2" data-date="普洱 · 2 月 1 日 17:00:00" aria-pressed="false">2 月</button>
+    <button type="button" data-month="3" data-date="普洱 · 3 月 1 日 10:30:00" aria-pressed="true">3 月</button>
+    <button type="button" data-month="4" data-date="普洱 · 4 月 2 日 16:00:00" aria-pressed="false">4 月</button>
+    <button type="button" data-month="5" data-date="普洱 · 5 月 15 日 18:30:00" aria-pressed="false">5 月</button>
+    <button type="button" data-month="6" data-date="普洱 · 6 月 28 日 18:30:00" aria-pressed="false">6 月</button>
+    <button type="button" data-month="7" data-date="普洱 · 7 月 2 日 18:00:01" aria-pressed="false">7 月</button>
+    <button type="button" data-month="8" data-date="普洱 · 8 月 4 日 16:00:00" aria-pressed="false">8 月</button>
+    <button type="button" data-month="9" data-date="普洱 · 9 月 4 日 17:00:00" aria-pressed="false">9 月</button>
+    <button type="button" data-month="10" data-date="普洱 · 10 月 8 日 08:30:17" aria-pressed="false">10 月</button>
+    <button type="button" data-month="11" data-date="普洱 · 11 月 1 日 11:30:01" aria-pressed="false">11 月</button>
+    <button type="button" data-month="12" data-date="普洱 · 12 月 4 日 11:00:00" aria-pressed="false">12 月</button>
+  </div>
+  <div class="gallery-links">
+    <span>普洱站，2024 年 · 北京时间</span>
+    <span class="legend"><i class="after"></i>微调后<i class="before"></i>微调前<i class="gt"></i>参考剖面</span>
+    <a class="detail" href="docs/fig_edp_cases.jpg">查看全部 12 个剖面</a>
+  </div>
+</section>
+<section id="method">
+<h2>方法</h2>
+
+<p>电离图记录了不同频率的无线电回波及其虚高。LEI-Net 用物理模型生成带标签的训练样本，只需人工判读少量实测电离图，即可反演电子密度随高度的变化。</p>
+
+<ol>
+  <li><strong>物理模拟。</strong>用 IRI-2020 生成电子密度剖面，通过射线追踪得到对应的理论电离图。</li>
+  <li><strong>图像转换。</strong>用无需配对的理论图和无标注实测图训练 CycleGAN。转换后的合成图沿用原始模拟剖面作为标签。</li>
+  <li><strong>剖面反演。</strong>先用合成图与模拟剖面预训练反演网络，再用目标台站少量经人工判读的电离图微调。</li>
+</ol>
+
+<details>
+<summary>查看完整方法流程图</summary>
+
+<a class="detail" href="docs/fig_pipeline.jpg"><img loading="lazy" style="max-width:100%;margin:auto" src="docs/fig_pipeline.jpg" alt="从 IRI-2020 模拟剖面到实测电离图反演的完整流程"></a>
+
+<a href="docs/fig_supervision_vs_proposed.jpg">与全监督训练的对比图</a>
+
+</details>
+
+<details>
+<summary>查看 CycleGAN 在不同训练轮次的输出</summary>
+
+<a class="detail" href="docs/fig_translation.png"><img loading="lazy" style="max-width:100%;margin:auto" src="docs/fig_translation.png" alt="三组理论图在第 10、60、90 和 140 轮的生成结果与循环重建图"></a>
+
+<p class="note">页首展示第 90 轮的合成示例。根据实测电离图上的反演表现，后续实验采用第 70 轮生成的图像。</p>
+
+</details>
+
+</section>
+
+<section id="results">
+<h2>需要多少张标注电离图？</h2>
+
+<p>同样使用普洱站的 500 张标注电离图，直接训练的剖面 RMSE 为 3.2039 MHz，LEI-Net 为 1.2228 MHz，<strong>降低了 61.8%</strong>。</p>
+
+<div class="tablewrap"><table class="results">
+  <caption class="visually-hidden">普洱站不同标注样本量下的等离子体频率剖面反演结果</caption>
+  <thead><tr><th scope="col">标注图数</th><th scope="col">直接训练 <span>RMSE (MHz)</span></th><th scope="col">LEI-Net <span>RMSE (MHz)</span></th><th scope="col">LEI-Net <span>R²</span></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0</th><td>—</td><td>2.0386</td><td>0.8066</td></tr>
+    <tr><th scope="row">50</th><td>7.1725</td><td>1.6611</td><td>0.8754</td></tr>
+    <tr><th scope="row">100</th><td>9.8063</td><td>1.6079</td><td>0.8846</td></tr>
+    <tr><th scope="row">300</th><td>6.0267</td><td>1.2594</td><td>0.9232</td></tr>
+    <tr><th scope="row">500</th><td>3.2039</td><td>1.2228</td><td>0.9291</td></tr>
+  </tbody>
+</table></div>
+
+<p class="note">剖面指标按等离子体频率（fNe）计算。标注图数为 0 时，仅使用合成样本预训练，不用标注实测图微调。</p>
+
+<h3>三站验证</h3>
+
+<p>在独立的三站实验中，采用各站 2024 年全年观测数据，每站使用 500 张标注电离图微调 20 轮。</p>
+
+<div class="tablewrap"><table class="stations">
+  <caption class="visually-hidden">各台站 F2 层参数与剖面精度</caption>
+  <thead><tr><th scope="col">台站</th><th scope="col">foF2 <span>RMSE (MHz)</span></th><th scope="col">hmF2 <span>RMSE (km)</span></th><th scope="col">fNe <span>R²</span></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">普洱</th><td>0.3822</td><td>13.5646</td><td>0.9364</td></tr>
+    <tr><th scope="row">道孚</th><td>0.4394</td><td>13.4690</td><td>0.9278</td></tr>
+    <tr><th scope="row">张掖</th><td>0.4291</td><td>13.2951</td><td>0.9492</td></tr>
+  </tbody>
+</table></div>
+
+<p class="note">foF2 表示 F2 层临界频率，hmF2 表示 F2 层电子密度峰值高度。<a href="docs/fig_stations.jpg">台站分布图</a></p>
+
+</section>
+
+<section id="reproduction">
+<h2>复现指南</h2>
+
+<h3>复现 12 个电子密度剖面</h3>
+
+<ol>
+  <li>从 <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a> 下载 <code>model.py</code>、<code>detect.py</code> 和 <code>Imgs.zip</code>。保留原目录结构解压，内含普洱站 2024 年每月一张实测电离图和对应的参考剖面。</li>
+  <li>从 <a href="https://github.com/li-shutong/LEI-Net/releases/tag/v1.0.0">GitHub Release v1.0.0</a> 下载 <code>model_before_adap.pth</code> 和 <code>model_after_adap.pth</code> 两份权重。</li>
+  <li>核对 <code>detect.py</code> 中的图像和权重路径，在该脚本所在目录运行下方命令。</li>
+</ol>
+
+<div class="snippet">
+  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">复制</span></button>
+  <pre tabindex="0"><code>python detect.py</code></pre>
+</div>
+
+<p class="note">这 12 个示例用于复现逐月剖面对比图。完整训练集与评估集另需准备。</p>
+
+<h3>仓库代码</h3>
+
+<p><a href="https://github.com/li-shutong/LEI-Net/tree/main/gan"><code>gan/</code></a> 用于电离图风格转换，<a href="https://github.com/li-shutong/LEI-Net/tree/main/fne"><code>fne/</code></a> 用于 foF2 回归。反演完整剖面请使用 Zenodo 中的 <code>detect.py</code>，评估 foF2 请使用 <code>fne/test.py</code>。</p>
+
+<details>
+<summary>配置环境，用自己的数据训练和评估</summary>
+
+<p><strong>环境准备。</strong>以下命令使用 Bash。请根据硬件选择兼容的 <a href="https://pytorch.org/get-started/locally/">PyTorch</a> 和 torchvision 版本。</p>
+
+<div class="snippet">
+  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">复制</span></button>
+  <pre tabindex="0"><code>git clone https://github.com/li-shutong/LEI-Net.git
+cd LEI-Net
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r gan/requirements.txt -r fne/requirements.txt</code></pre>
+</div>
+
+<p><strong>生成合成电离图。</strong>将理论电离图以 JPG 格式放入 <code>gan/data/trainA/</code>，将无标注实测图放入 <code>gan/data/trainB/</code>。模拟标签单独存放。<a href="https://github.com/li-shutong/LEI-Net/blob/main/gan/README.md">CycleGAN 使用说明</a></p>
+
+<div class="snippet">
+  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">复制</span></button>
+  <pre tabindex="0"><code>cd gan
+python train.py --no-monitor --epochs 70
+python inference.py --direction ab --epoch 70 \
+  --input data/trainA --output results/fake_B_epoch_070</code></pre>
+</div>
+
+<p><strong>预训练 foF2 模型。</strong>将 <code>/path/to/synthetic_json</code> 换成模拟标签目录。每张 <code>.jpg</code> 需配同名 <code>.json</code>，其中 <code>主要电离层参数.foF2</code> 为数值。请用数据副本操作，划分脚本会直接删除文件名中的 <code>fake_</code> 前缀。</p>
+
+<div class="snippet">
+  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">复制</span></button>
+  <pre tabindex="0"><code>cd ../fne
+python split_dataset.py --source_dir ../gan/results/fake_B_epoch_070 \
+  --json_dir /path/to/synthetic_json \
+  --train_ratio 0.7 --val_ratio 0.2 --test_ratio 0.1 --seed 42
+python train_model_attn.py --train_dir train --val_dir val
+cp best_ionosphere_model.pth pretrained_fof2.pth</code></pre>
+</div>
+
+<p><strong>微调与评估。</strong>在 <code>fne/</code> 下的 <code>real_train</code>、<code>real_val</code> 和 <code>real_test</code> 中放置互不重叠的实测图与同名 JSON 标签。微调会重新写入 <code>best_ionosphere_model.pth</code>，测试报告保存在 <code>test_results/</code>。</p>
+
+<div class="snippet">
+  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">复制</span></button>
+  <pre tabindex="0"><code>python adap.py --train_dir real_train --val_dir real_val \
+  --weight_path pretrained_fof2.pth --epochs 20
+python test.py --test_dir real_test --model_path best_ionosphere_model.pth</code></pre>
+</div>
+
+</details>
+
+</section>
+
+<section id="citation">
+<h2>引用</h2>
+
+<p>使用代码和示例数据时，请引用 Zenodo 记录 <a href="https://doi.org/10.5281/zenodo.23238318">10.5281/zenodo.23238318</a>。</p>
+
+<details>
+<summary>BibTeX · Zenodo</summary>
+
+<div class="snippet">
+  <button hidden class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/></svg><span aria-live="polite">复制</span></button>
+  <pre tabindex="0"><code>@dataset{label_efficient_ionogram_edp,
+  title     = {Code and data for 'A Label-Efficient Model for Automatically Extracting Electron Density Profile from Ionograms' ({LEI-Net})},
+  author    = {Zhang, Shuchang},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.23238318},
+  url       = {https://zenodo.org/records/23238318}
+}</code></pre>
+</div>
+
+</details>
+
+</section>
+</main>
+<footer>
+  <a href="https://github.com/li-shutong/LEI-Net">GitHub</a>
+  <a href="https://doi.org/10.5281/zenodo.23238318">Zenodo</a>
+  <a href="#top">返回顶部 ↑</a>
+</footer>
+<dialog aria-labelledby="image-title">
+  <form method="dialog">
+    <strong id="image-title"></strong>
+    <button type="submit" aria-label="关闭">×</button>
+  </form>
+  <a id="original" target="_blank" rel="noopener" title="打开原图"><img alt=""></a>
+</dialog>
+</body>
+</html>
